@@ -61,7 +61,8 @@ function projectTags(n) {
 const esc = (s) => String(s)
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
-const projects = [1, 2, 3].map((n) => ({
+const projects = [1, 2, 3, 4].map((n) => ({
+  live: t.portfolio[`p${n}Live`] || null,
   title: t.portfolio[`p${n}Title`],
   tag: t.portfolio[`p${n}Tag`],
   desc: t.portfolio[`p${n}D`],
@@ -115,6 +116,7 @@ for (const p of projects) {
   L.push(`<p><strong>${esc(p.tag)}</strong></p>`);
   L.push(`<p>Technologien: ${p.tags.map(esc).join(' · ')}</p>`);
   L.push(`<p>${esc(p.desc)}</p>`);
+  if (p.live) L.push(`<p><a href="${esc(p.live)}">${esc(t.portfolio.live)}: ${esc(p.live.replace(/^https?:\/\/(www\.)?|\/$/g, ''))}</a></p>`);
   L.push('</article>');
 }
 L.push('</section>');
