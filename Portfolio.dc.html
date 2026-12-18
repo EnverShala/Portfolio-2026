@@ -62,41 +62,53 @@
 <section id="s-skills">
 <h2>Meine Skills</h2>
 <p>Ich habe Erfahrung darin gesammelt, Projekte mit verschiedenen Technologien und Konzepten zu bauen.</p>
+<h3>Frontend</h3>
 <ul>
-<li>AI</li>
-<li>Automation</li>
-<li>Agentic Coding</li>
-<li>Codebase Mapping</li>
-<li>Claude</li>
-<li>MCP</li>
+<li>TypeScript</li>
+<li>JavaScript</li>
+<li>React</li>
+<li>Vue.js</li>
+<li>Next.js</li>
+<li>Angular</li>
+<li>HTML</li>
+<li>CSS</li>
+</ul>
+<h3>Backend &amp; Daten</h3>
+<ul>
 <li>Python</li>
 <li>FastAPI</li>
 <li>C#</li>
 <li>.NET</li>
-<li>TypeScript</li>
-<li>JavaScript</li>
-<li>React</li>
-<li>Angular</li>
-<li>Next.js</li>
-<li>HTML</li>
-<li>CSS</li>
+<li>Rest-Api</li>
 <li>SQL</li>
 <li>MongoDB</li>
-<li>Rest-Api</li>
-<li>Docker</li>
-<li>CI/CD</li>
-<li>GitHub Actions</li>
-<li>GIT</li>
-<li>PowerShell</li>
 <li>Firebase</li>
 <li>Headless CMS</li>
+</ul>
+<h3>KI &amp; Automatisierung</h3>
+<ul>
+<li>Claude</li>
+<li>MCP</li>
+<li>Agentic Coding</li>
+<li>Codebase Mapping</li>
+<li>Automation</li>
+</ul>
+<h3>DevOps &amp; Tools</h3>
+<ul>
+<li>Docker</li>
+<li>GIT</li>
+<li>GitHub Actions</li>
+<li>CI/CD</li>
+<li>PowerShell</li>
 <li>Scrum</li>
+</ul>
+<h3>Sicherheit &amp; Datenschutz</h3>
+<ul>
 <li>DSGVO</li>
 <li>ISO 27001</li>
 <li>ISMS</li>
 <li>BSI IT GSP</li>
 <li>Security Officer</li>
-<li>Continually learning</li>
 </ul>
 <p>Suchst du einen anderen Skill? Melde dich gern. Ich freue mich darauf, mein bisheriges Wissen zu erweitern.</p>
 </section>
@@ -215,10 +227,11 @@
   #contact form button[type="submit"]:disabled { opacity: .45 !important; cursor: not-allowed; box-shadow: none !important; transform: none !important; filter: none !important; }
   @media (max-width: 868px) {
     #about .about-photo-wrap { display: none !important; }
-    #skills .skills-icons { grid-template-columns: repeat(auto-fill, 76px) !important; gap: 10px !important; }
+    #skills .skill-tiles { grid-template-columns: repeat(auto-fill, 76px) !important; gap: 10px !important; }
   }
   @media (max-width: 821px) {
     #skills .skills-grid { display: flex !important; flex-direction: column !important; }
+    #skills .skills-aside { display: contents !important; }
     #skills .skills-text-top { order: 1; }
     #skills .skills-icons { order: 2; align-self: stretch !important; width: 100% !important; }
     #skills .skills-text-bottom { order: 3; }
@@ -241,11 +254,11 @@
 </style>
 </helmet>
 
-<div ref="{{ rootRef }}" style="--bg: #070a0b; --surface: rgba(255,255,255,0.03); --surface2: #0f1719; --border: rgba(255,255,255,0.09); --text: #e9efee; --muted: #8a9794; --green: #34d399; --green-rgb: 52,211,153; --purple: #34d399; --purple-rgb: 52,211,153; position: relative; min-height: 100vh; background: #070a0b; overflow: hidden;">
+<div ref="{{ rootRef }}" style="--bg: #070a0b; --surface: rgba(255,255,255,0.03); --surface2: #0f1719; --border: rgba(255,255,255,0.09); --text: #e9efee; --muted: #8a9794; --green: #34d399; --green-rgb: 52,211,153; --purple: #34d399; --purple-rgb: 52,211,153; position: relative; min-height: 100vh; background: #070a0b; overflow: hidden; overflow: clip;">
 
   <!-- animated background -->
-  <div style="position: fixed; top: -12%; left: -8%; width: 46vw; height: 46vw; max-width: 620px; max-height: 620px; border-radius: 50%; background: radial-gradient(circle, rgba(52,211,153,0.10), transparent 70%); filter: blur(46px); z-index: 0; pointer-events: none; animation: floatBlob 22s ease-in-out infinite;"></div>
-  <div style="position: fixed; bottom: -16%; right: -10%; width: 52vw; height: 52vw; max-width: 700px; max-height: 700px; border-radius: 50%; background: radial-gradient(circle, rgba(52,211,153,0.07), transparent 70%); filter: blur(54px); z-index: 0; pointer-events: none; animation: floatBlob2 28s ease-in-out infinite;"></div>
+  <div style="position: fixed; top: -12%; left: -8%; width: 46vw; height: 46vw; max-width: 620px; max-height: 620px; border-radius: 50%; background: radial-gradient(circle, rgba(52,211,153,0.07), transparent 70%); filter: blur(46px); z-index: 0; pointer-events: none; animation: floatBlob 22s ease-in-out infinite;"></div>
+  <div style="position: fixed; bottom: -16%; right: -10%; width: 52vw; height: 52vw; max-width: 700px; max-height: 700px; border-radius: 50%; background: radial-gradient(circle, rgba(52,211,153,0.05), transparent 70%); filter: blur(54px); z-index: 0; pointer-events: none; animation: floatBlob2 28s ease-in-out infinite;"></div>
   <canvas ref="{{ canvasRef }}" style="position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none;"></canvas>
 
   <!-- custom cursor -->
@@ -362,106 +375,102 @@
   <!-- SKILLS -->
   <section id="skills" data-screen-label="Skills" style="position: relative; z-index: 1; padding: clamp(70px, 11vw, 130px) clamp(20px, 5vw, 64px); max-width: 1280px; margin: 0 auto; scroll-margin-top: 0;">
     <div class="skills-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: clamp(40px, 6vw, 70px);">
-      <div class="skills-icons" data-reveal style="display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 14px; grid-column: 1; grid-row: 1 / 3; align-self: center;">
-        <sc-for list="{{ skills }}" as="sk" hint-placeholder-count="14">
-          <div data-hover class="hv-ring" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; aspect-ratio: 1; border: 1px solid var(--border); border-radius: 16px; background: var(--surface); transition: border-color .3s, transform .3s, background .3s;" style-hover="transform: translateY(-4px); background: rgba(var(--green-rgb),0.04);">
-            <sc-if value="{{ sk.icon == 'net' }}">
-              <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" style="display: block; color: var(--green);">
-                <g stroke="currentColor" fill="none" style="stroke-width: 1.2; opacity: 0.8;">
-                  <path d="M12 4 4.4 9.5 7.3 18.5 16.7 18.5 19.6 9.5 Z"></path>
-                  <path d="M12 12 12 4 M12 12 4.4 9.5 M12 12 7.3 18.5 M12 12 16.7 18.5 M12 12 19.6 9.5"></path>
-                </g>
-                <g fill="currentColor">
-                  <circle cx="12" cy="12" r="2.1"></circle>
-                  <circle cx="12" cy="4" r="1.6"></circle>
-                  <circle cx="4.4" cy="9.5" r="1.6"></circle>
-                  <circle cx="7.3" cy="18.5" r="1.6"></circle>
-                  <circle cx="16.7" cy="18.5" r="1.6"></circle>
-                  <circle cx="19.6" cy="9.5" r="1.6"></circle>
-                </g>
-              </svg>
-            </sc-if>
-            <sc-if value="{{ sk.icon == 'shield' }}">
-              <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" style="display: block; color: var(--green);">
-                <g stroke="currentColor" fill="none" style="stroke-width: 1.2; opacity: 0.8;">
-                  <path d="M12 3 19 5.6 V11.2 C19 16.1 16.1 19.4 12 21 7.9 19.4 5 16.1 5 11.2 V5.6 Z"></path>
-                </g>
-                <g stroke="currentColor" fill="none" style="stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round;">
-                  <path d="M8.7 11.9 11.1 14.3 15.3 9.7"></path>
-                </g>
-              </svg>
-            </sc-if>
-            <sc-if value="{{ sk.icon == 'gear' }}">
-              <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" style="display: block; color: var(--green);">
-                <g stroke="currentColor" fill="none" style="stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round;">
-                  <circle cx="12" cy="12" r="3.1"></circle>
-                  <path d="M21.4 12 18.38 14.64 18.65 18.65 14.64 18.38 12 21.4 9.36 18.38 5.35 18.65 5.63 14.64 2.6 12 5.63 9.36 5.35 5.35 9.36 5.63 12 2.6 14.64 5.63 18.65 5.35 18.38 9.36 Z"></path>
-                </g>
-              </svg>
-            </sc-if>
-            <sc-if value="{{ sk.icon == 'agent' }}">
-              <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" style="display: block; color: var(--green);">
-                <g stroke="currentColor" fill="none" style="stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; opacity: 0.8;">
-                  <path d="M7.5 7 3 12 7.5 17"></path>
-                  <path d="M16.5 7 21 12 16.5 17"></path>
-                </g>
-                <g fill="currentColor">
-                  <path d="M12 6.6 13.25 10.75 17.4 12 13.25 13.25 12 17.4 10.75 13.25 6.6 12 10.75 10.75 Z"></path>
-                </g>
-              </svg>
-            </sc-if>
-            <sc-if value="{{ sk.icon == 'map' }}">
-              <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" style="display: block; color: var(--green);">
-                <g stroke="currentColor" fill="none" style="stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; opacity: 0.8;">
-                  <path d="M12 7.2 12 10.5 M5 13.5 5 10.5 19 10.5 19 13.5 M12 10.5 12 13.5"></path>
-                </g>
-                <g stroke="currentColor" fill="none" style="stroke-width: 1.3;">
-                  <rect x="9.3" y="2.8" width="5.4" height="4.4" rx="1"></rect>
-                  <rect x="2.3" y="13.5" width="5.4" height="4.4" rx="1"></rect>
-                  <rect x="9.3" y="13.5" width="5.4" height="4.4" rx="1"></rect>
-                  <rect x="16.3" y="13.5" width="5.4" height="4.4" rx="1"></rect>
-                </g>
-                <g fill="currentColor">
-                  <circle cx="5" cy="21" r="1.1"></circle>
-                  <circle cx="12" cy="21" r="1.1"></circle>
-                  <circle cx="19" cy="21" r="1.1"></circle>
-                </g>
-              </svg>
-            </sc-if>
-            <sc-if value="{{ sk.icon == 'gha' }}">
-              <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" style="display: block; color: var(--green);">
-                <g stroke="currentColor" fill="none" style="stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; opacity: 0.8;">
-                  <path d="M8.6 5.5 14.3 5.5"></path>
-                  <path d="M5.5 8.6 5.5 15.3 C5.5 16.6 6.4 17.5 7.7 17.5 L11.4 17.5"></path>
-                </g>
-                <g stroke="currentColor" fill="none" style="stroke-width: 1.3; stroke-linejoin: round;">
-                  <rect x="2.4" y="2.4" width="6.2" height="6.2" rx="1.6"></rect>
-                  <circle cx="16.6" cy="17.5" r="5"></circle>
-                </g>
-                <g fill="currentColor">
-                  <circle cx="16.3" cy="5.5" r="1.7"></circle>
-                  <path d="M15.1 15.1 18.9 17.5 15.1 19.9 Z"></path>
-                </g>
-              </svg>
-            </sc-if>
-            <sc-if value="{{ sk.icon == 'big' }}">
-              <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 1.35rem; line-height: 1; color: var(--green);">{{ sk.mark }}</span>
-            </sc-if>
-            <sc-if value="{{ !sk.icon }}">
-              <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 1.05rem; color: var(--green);">{{ sk.mark }}</span>
-            </sc-if>
-            <span style="font-family: 'JetBrains Mono', monospace; font-size: 10.5px; color: var(--muted); text-align: center; letter-spacing: 0.02em; padding: 0 4px;">{{ sk.name }}</span>
+      <div class="skills-icons" style="display: flex; flex-direction: column; gap: clamp(28px, 4vw, 40px); grid-column: 1; grid-row: 1 / 3; min-width: 0;">
+        <sc-for list="{{ skillGroups }}" as="grp" hint-placeholder-count="5">
+          <div class="skill-group" data-reveal>
+            <div class="skill-group-head" style="display: flex; align-items: center; gap: 12px; margin: 0 0 14px;">
+              <h3 style="margin: 0; font-family: 'JetBrains Mono', monospace; font-weight: 500; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--green);">{{ grp.label }}</h3>
+              <span aria-hidden="true" style="flex: 1; height: 1px; background: var(--border);"></span>
+            </div>
+            <div class="skill-tiles" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 14px;">
+              <sc-for list="{{ grp.items }}" as="sk" hint-placeholder-count="6">
+              <div data-hover class="hv-ring" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; aspect-ratio: 1; border: 1px solid var(--border); border-radius: 16px; background: var(--surface); transition: border-color .3s, transform .3s, background .3s;" style-hover="transform: translateY(-4px); background: rgba(var(--green-rgb),0.04);">
+                <sc-if value="{{ sk.icon == 'shield' }}">
+                  <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" style="display: block; color: var(--green);">
+                    <g stroke="currentColor" fill="none" style="stroke-width: 1.2; opacity: 0.8;">
+                      <path d="M12 3 19 5.6 V11.2 C19 16.1 16.1 19.4 12 21 7.9 19.4 5 16.1 5 11.2 V5.6 Z"></path>
+                    </g>
+                    <g stroke="currentColor" fill="none" style="stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round;">
+                      <path d="M8.7 11.9 11.1 14.3 15.3 9.7"></path>
+                    </g>
+                  </svg>
+                </sc-if>
+                <sc-if value="{{ sk.icon == 'gear' }}">
+                  <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" style="display: block; color: var(--green);">
+                    <g stroke="currentColor" fill="none" style="stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round;">
+                      <circle cx="12" cy="12" r="3.1"></circle>
+                      <path d="M21.4 12 18.38 14.64 18.65 18.65 14.64 18.38 12 21.4 9.36 18.38 5.35 18.65 5.63 14.64 2.6 12 5.63 9.36 5.35 5.35 9.36 5.63 12 2.6 14.64 5.63 18.65 5.35 18.38 9.36 Z"></path>
+                    </g>
+                  </svg>
+                </sc-if>
+                <sc-if value="{{ sk.icon == 'agent' }}">
+                  <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" style="display: block; color: var(--green);">
+                    <g stroke="currentColor" fill="none" style="stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; opacity: 0.8;">
+                      <path d="M7.5 7 3 12 7.5 17"></path>
+                      <path d="M16.5 7 21 12 16.5 17"></path>
+                    </g>
+                    <g fill="currentColor">
+                      <path d="M12 6.6 13.25 10.75 17.4 12 13.25 13.25 12 17.4 10.75 13.25 6.6 12 10.75 10.75 Z"></path>
+                    </g>
+                  </svg>
+                </sc-if>
+                <sc-if value="{{ sk.icon == 'map' }}">
+                  <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" style="display: block; color: var(--green);">
+                    <g stroke="currentColor" fill="none" style="stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; opacity: 0.8;">
+                      <path d="M12 7.2 12 10.5 M5 13.5 5 10.5 19 10.5 19 13.5 M12 10.5 12 13.5"></path>
+                    </g>
+                    <g stroke="currentColor" fill="none" style="stroke-width: 1.3;">
+                      <rect x="9.3" y="2.8" width="5.4" height="4.4" rx="1"></rect>
+                      <rect x="2.3" y="13.5" width="5.4" height="4.4" rx="1"></rect>
+                      <rect x="9.3" y="13.5" width="5.4" height="4.4" rx="1"></rect>
+                      <rect x="16.3" y="13.5" width="5.4" height="4.4" rx="1"></rect>
+                    </g>
+                    <g fill="currentColor">
+                      <circle cx="5" cy="21" r="1.1"></circle>
+                      <circle cx="12" cy="21" r="1.1"></circle>
+                      <circle cx="19" cy="21" r="1.1"></circle>
+                    </g>
+                  </svg>
+                </sc-if>
+                <sc-if value="{{ sk.icon == 'gha' }}">
+                  <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" style="display: block; color: var(--green);">
+                    <g stroke="currentColor" fill="none" style="stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; opacity: 0.8;">
+                      <path d="M8.6 5.5 14.3 5.5"></path>
+                      <path d="M5.5 8.6 5.5 15.3 C5.5 16.6 6.4 17.5 7.7 17.5 L11.4 17.5"></path>
+                    </g>
+                    <g stroke="currentColor" fill="none" style="stroke-width: 1.3; stroke-linejoin: round;">
+                      <rect x="2.4" y="2.4" width="6.2" height="6.2" rx="1.6"></rect>
+                      <circle cx="16.6" cy="17.5" r="5"></circle>
+                    </g>
+                    <g fill="currentColor">
+                      <circle cx="16.3" cy="5.5" r="1.7"></circle>
+                      <path d="M15.1 15.1 18.9 17.5 15.1 19.9 Z"></path>
+                    </g>
+                  </svg>
+                </sc-if>
+                <sc-if value="{{ sk.icon == 'big' }}">
+                  <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 1.35rem; line-height: 1; color: var(--green);">{{ sk.mark }}</span>
+                </sc-if>
+                <sc-if value="{{ !sk.icon }}">
+                  <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 1.05rem; color: var(--green);">{{ sk.mark }}</span>
+                </sc-if>
+                <span style="font-family: 'JetBrains Mono', monospace; font-size: 10.5px; color: var(--muted); text-align: center; letter-spacing: 0.02em; padding: 0 4px;">{{ sk.name }}</span>
+              </div>
+              </sc-for>
+            </div>
           </div>
         </sc-for>
       </div>
-      <div class="skills-text-top">
-        <h2 data-reveal style="margin: 0 0 22px; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(2.2rem, 5vw, 3.4rem); line-height: 1; letter-spacing: -0.02em; color: var(--text);">{{ t.skills.heading }}</h2>
-        <p data-reveal style="margin: 0; max-width: 420px; font-size: 1.02rem; line-height: 1.7; color: var(--muted);">{{ t.skills.p1 }}</p>
-      </div>
-      <div class="skills-text-bottom">
-        <h3 data-reveal style="margin: 0 0 14px; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: clamp(1.3rem, 2.6vw, 1.6rem); color: var(--text);">{{ t.skills.look1 }}<span style="color: var(--purple);">{{ t.skills.look2 }}</span>{{ t.skills.look3 }}</h3>
-        <p data-reveal style="margin: 0 0 34px; max-width: 420px; font-size: 1.02rem; line-height: 1.7; color: var(--muted);">{{ t.skills.p2 }}</p>
-        <a href="#contact" data-hover style="display: inline-flex; align-items: center; gap: 10px; padding: 14px 28px; background: var(--green); color: #08230a; text-decoration: none; border-radius: 12px; font-weight: 700; font-size: 15px; transition: transform .2s, box-shadow .2s, filter .2s; box-shadow: 0 10px 30px rgba(52,211,153,0.25);" style-hover="transform: scale(1.04) translateY(-2px); box-shadow: 0 14px 40px rgba(52,211,153,0.4); filter: brightness(1.12);">{{ t.skills.cta }} &nbsp;→</a>
+      <div class="skills-aside" style="grid-column: 2; grid-row: 1 / 3; align-self: start; position: sticky; top: 100px; display: flex; flex-direction: column; gap: clamp(40px, 6vw, 70px);">
+        <div class="skills-text-top">
+          <h2 data-reveal style="margin: 0 0 22px; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(2.2rem, 5vw, 3.4rem); line-height: 1; letter-spacing: -0.02em; color: var(--text);">{{ t.skills.heading }}</h2>
+          <p data-reveal style="margin: 0; max-width: 420px; font-size: 1.02rem; line-height: 1.7; color: var(--muted);">{{ t.skills.p1 }}</p>
+        </div>
+        <div class="skills-text-bottom">
+          <h3 data-reveal style="margin: 0 0 14px; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: clamp(1.3rem, 2.6vw, 1.6rem); color: var(--text);">{{ t.skills.look1 }}<span style="color: var(--purple);">{{ t.skills.look2 }}</span>{{ t.skills.look3 }}</h3>
+          <p data-reveal style="margin: 0 0 34px; max-width: 420px; font-size: 1.02rem; line-height: 1.7; color: var(--muted);">{{ t.skills.p2 }}</p>
+          <a href="#contact" data-hover style="display: inline-flex; align-items: center; gap: 10px; padding: 14px 28px; background: var(--green); color: #08230a; text-decoration: none; border-radius: 12px; font-weight: 700; font-size: 15px; transition: transform .2s, box-shadow .2s, filter .2s; box-shadow: 0 10px 30px rgba(52,211,153,0.25);" style-hover="transform: scale(1.04) translateY(-2px); box-shadow: 0 14px 40px rgba(52,211,153,0.4); filter: brightness(1.12);">{{ t.skills.cta }} &nbsp;→</a>
+        </div>
       </div>
     </div>
   </section>
@@ -711,6 +720,7 @@ class Component extends DCLogic {
         b3: 'Durch den gezielten Einsatz moderner KI-Tools, Agentic Coding und strukturiertes Codebase Mapping analysiere und verstehe ich komplexe Repositories in kürzester Zeit. Das ermöglicht mir eine extrem schnelle Einarbeitung und hocheffiziente Entwicklung.'
       },
       skills: {
+        groups: { frontend: 'Frontend', backend: 'Backend & Daten', ai: 'KI & Automatisierung', devops: 'DevOps & Tools', security: 'Sicherheit & Datenschutz' },
         heading: 'Meine Skills',
         p1: 'Ich habe Erfahrung darin gesammelt, Projekte mit verschiedenen Technologien und Konzepten zu bauen.',
         look1: 'Suchst du einen ', look2: 'anderen Skill', look3: '?',
@@ -767,6 +777,7 @@ class Component extends DCLogic {
         b3: "Through the targeted use of modern AI tools, agentic coding and structured codebase mapping, I analyse and understand complex repositories in no time. This enables extremely fast onboarding and highly efficient development."
       },
       skills: {
+        groups: { frontend: 'Frontend', backend: 'Backend & Data', ai: 'AI & Automation', devops: 'DevOps & Tools', security: 'Security & Privacy' },
         heading: 'My skills',
         p1: 'I have gained experience in building projects with different technologies and concepts.',
         look1: 'Looking for ', look2: 'another skill', look3: '?',
@@ -806,42 +817,53 @@ class Component extends DCLogic {
     }
   };
 
-  SKILLS = [
-    { mark: 'AI', name: 'AI', icon: 'net' },
-    { mark: '', name: 'Automation', icon: 'gear' },
-    { mark: '', name: 'Agentic Coding', icon: 'agent' },
-    { mark: '', name: 'Codebase Mapping', icon: 'map' },
-    { mark: '✦', name: 'Claude' },
-    { mark: 'MCP', name: 'MCP' },
-    { mark: 'Py', name: 'Python' },
-    { mark: 'FA', name: 'FastAPI' },
-    { mark: 'C#', name: 'C#' },
-    { mark: '.NET', name: '.NET' },
-    { mark: 'TS', name: 'TypeScript' },
-    { mark: 'JS', name: 'JavaScript' },
-    { mark: 'R', name: 'React' },
-    { mark: 'A', name: 'Angular' },
-    { mark: 'N', name: 'Next.js' },
-    { mark: '</>', name: 'HTML' },
-    { mark: '#', name: 'CSS' },
-    { mark: 'SQL', name: 'SQL' },
-    { mark: 'NoSQL', name: 'MongoDB' },
-    { mark: '{ }', name: 'Rest-Api' },
-    { mark: 'Dk', name: 'Docker' },
-    { mark: 'CI/CD', name: 'CI/CD' },
-    { mark: '', name: 'GitHub Actions', icon: 'gha' },
-    { mark: '⎇', name: 'GIT', icon: 'big' },
-    { mark: '>_', name: 'PowerShell' },
-    { mark: '◭', name: 'Firebase' },
-    { mark: '◈', name: 'Headless CMS' },
-    { mark: '↻', name: 'Scrum' },
-    { mark: '§', name: 'DSGVO', icon: 'big' },
-    { mark: '✪', name: 'ISO 27001', icon: 'big' },
-    { mark: 'ISMS', name: 'ISMS' },
-    { mark: 'BSI', name: 'BSI IT GSP' },
-    { mark: '', name: 'Security Officer', icon: 'shield' },
-    { mark: '∞', name: 'Continually learning', icon: 'big' }
+  SKILL_GROUPS = [
+    { id: 'frontend', items: [
+      { mark: 'TS', name: 'TypeScript' },
+      { mark: 'JS', name: 'JavaScript' },
+      { mark: 'R', name: 'React' },
+      { mark: 'V', name: 'Vue.js' },
+      { mark: 'N', name: 'Next.js' },
+      { mark: 'A', name: 'Angular' },
+      { mark: '</>', name: 'HTML' },
+      { mark: '#', name: 'CSS' }
+    ] },
+    { id: 'backend', items: [
+      { mark: 'Py', name: 'Python' },
+      { mark: 'FA', name: 'FastAPI' },
+      { mark: 'C#', name: 'C#' },
+      { mark: '.NET', name: '.NET' },
+      { mark: '{ }', name: 'Rest-Api' },
+      { mark: 'SQL', name: 'SQL' },
+      { mark: 'NoSQL', name: 'MongoDB' },
+      { mark: '◭', name: 'Firebase' },
+      { mark: '◈', name: 'Headless CMS' }
+    ] },
+    { id: 'ai', items: [
+      { mark: '✦', name: 'Claude' },
+      { mark: 'MCP', name: 'MCP' },
+      { mark: '', name: 'Agentic Coding', icon: 'agent' },
+      { mark: '', name: 'Codebase Mapping', icon: 'map' },
+      { mark: '', name: 'Automation', icon: 'gear' }
+    ] },
+    { id: 'devops', items: [
+      { mark: 'Dk', name: 'Docker' },
+      { mark: '⎇', name: 'GIT', icon: 'big' },
+      { mark: '', name: 'GitHub Actions', icon: 'gha' },
+      { mark: 'CI/CD', name: 'CI/CD' },
+      { mark: '>_', name: 'PowerShell' },
+      { mark: '↻', name: 'Scrum' }
+    ] },
+    { id: 'security', items: [
+      { mark: '§', name: 'DSGVO', icon: 'big' },
+      { mark: '✪', name: 'ISO 27001', icon: 'big' },
+      { mark: 'ISMS', name: 'ISMS' },
+      { mark: 'BSI', name: 'BSI IT GSP' },
+      { mark: '', name: 'Security Officer', icon: 'shield' }
+    ] }
   ];
+
+  SKILLS = this.SKILL_GROUPS.flatMap((g) => g.items);
 
   CERTS = {
     de: [
@@ -966,7 +988,7 @@ class Component extends DCLogic {
       onFieldBlur: this.onFieldBlur,
       mailClick: this.mailClick,
       t: this.CONTENT[lang],
-      skills: this.SKILLS,
+      skillGroups: this.SKILL_GROUPS.map((g) => ({ id: g.id, label: this.CONTENT[lang].skills.groups[g.id], items: g.items })),
       certs: this.CERTS[lang],
       langLabel: lang === 'de' ? 'EN ↔' : 'DE ↔',
       isDe: lang === 'de',
@@ -1086,10 +1108,10 @@ class Component extends DCLogic {
     const ctx = canvas.getContext('2d');
     // glyph matrix background (port of MagicUI GlyphMatrix) with green glyphs around the cursor
     const glyphs = '0101<>/*+{}()[]=&§';
-    const cellSize = 28, fontSize = 16, mutationRate = 0.025, interval = 180, fadeBottom = 0.6, radius = 130, baseOpacity = 0.35;
+    const cellSize = 28, fontSize = 16, mutationRate = 0.025, interval = 180, fadeBottom = 0.6, radius = 130, baseOpacity = 0.22;
     // skill names occasionally fade in across a few cells, readable mostly under the cursor light
     const words = this.SKILLS.map((s) => s.name).filter((n) => n.length <= 12);
-    const maxWords = 6, wordChance = 0.12, wordLifeMin = 6000, wordLifeMax = 10000, wordFade = 900, wordAlpha = 0.4;
+    const maxWords = 6, wordChance = 0.12, wordLifeMin = 6000, wordLifeMax = 10000, wordFade = 900, wordAlpha = 0.28;
     const font = fontSize + "px 'JetBrains Mono', ui-monospace, monospace";
     const pick = () => glyphs[Math.floor(Math.random() * glyphs.length)];
     // static glyph layer is redrawn only on mutation ticks and blitted every frame

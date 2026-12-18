@@ -4,7 +4,7 @@
 // Die Seite wird im Browser von support.js aus der <x-dc>-Vorlage gerendert.
 // Ohne JavaScript (Suchmaschinen-Crawler ohne Rendering, Recruiter-Tools,
 // curl) stünden im HTML nur {{ … }}-Platzhalter. Dieses Skript erzeugt deshalb
-// aus denselben Daten (CONTENT, SKILLS, CERTS im data-dc-script und den
+// aus denselben Daten (CONTENT, SKILL_GROUPS, SKILLS, CERTS im data-dc-script und den
 // Tech-Tags der Projekte) einen statischen, semantischen Inhaltsblock und
 // schreibt ihn zwischen die STATIC-CONTENT-Marker in Portfolio.dc.html.
 // Mit JavaScript blendet eine Inline-Klasse (html.dc-js) den Block aus, die
@@ -42,6 +42,7 @@ const Component = vm.runInNewContext(scriptMatch[1] + '\n;Component', sandbox);
 const inst = new Component();
 const t = inst.CONTENT.de;
 const SKILLS = inst.SKILLS;
+const SKILL_GROUPS = inst.SKILL_GROUPS;
 const CERTS = inst.CERTS.de;
 
 // --- Tech-Tags der Projekte aus der Vorlage lesen ---------------------------
@@ -96,9 +97,12 @@ L.push('</section>');
 L.push('<section id="s-skills">');
 L.push(`<h2>${esc(t.skills.heading)}</h2>`);
 L.push(`<p>${esc(t.skills.p1)}</p>`);
-L.push('<ul>');
-for (const sk of SKILLS) L.push(`<li>${esc(sk.name)}</li>`);
-L.push('</ul>');
+for (const g of SKILL_GROUPS) {
+  L.push(`<h3>${esc(t.skills.groups[g.id])}</h3>`);
+  L.push('<ul>');
+  for (const sk of g.items) L.push(`<li>${esc(sk.name)}</li>`);
+  L.push('</ul>');
+}
 L.push(`<p>${esc(t.skills.look1 + t.skills.look2 + t.skills.look3)} ${esc(t.skills.p2)}</p>`);
 L.push('</section>');
 
