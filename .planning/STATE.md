@@ -45,5 +45,6 @@ All items in `.planning/codebase/CONCERNS.md` are intentionally deferred. Addres
 | 260803-344 | Close mobile burger menu on outside tap; fix About middle icon and Automation gear to render solid green via inline SVG | 2026-08-03 | [260803-344-burgermenu-bei-klick-ausserhalb-schliess](.planning/quick/260803-344-burgermenu-bei-klick-ausserhalb-schliess/) |
 | 261023-ukz | German as default language; inline SVG flag (UK/DE) next to target language in toggle buttons (2a28fa5) | 2026-10-23 | [261023-ukz-deutsch-als-standardsprache-im-portfolio](.planning/quick/261023-ukz-deutsch-als-standardsprache-im-portfolio/) |
 | 261101-vk0 | Add 3rd portfolio project: pediatric practice website with online booking, 5 WebP screenshots, DE/EN (5ea1547) | 2026-11-01 | [261101-vk0-add-3rd-portfolio-project-pediatric-prac](.planning/quick/261101-vk0-add-3rd-portfolio-project-pediatric-prac/) |
+| 261218-otc | Group skill tiles into 5 DE/EN categories, add Vue.js, drop AI/Continually learning, soften background (5a5e58b) | 2026-12-18 | [261218-otc-skill-kacheln-gruppieren-vue-js-erg-nzen](.planning/quick/261218-otc-skill-kacheln-gruppieren-vue-js-erg-nzen/) |
 
-Last activity: 2026-11-01 - Completed quick task 261101-vk0: 3rd portfolio project (Praxis-Website)
+Last activity: 2026-12-18 - Completed quick task 261218-otc: grouped skill tiles
