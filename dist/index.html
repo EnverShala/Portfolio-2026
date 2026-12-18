@@ -18,7 +18,8 @@
 <meta name="twitter:image" content="https://enver-shala.de/assets/profile.png">
 <link rel="icon" type="image/svg+xml" href="./favicon.svg">
 <script src="./support.js"></script>
-<script>document.documentElement.classList.add('dc-js');</script>
+<script>(function(){var d=document.documentElement;d.classList.add('dc-js');try{var m=localStorage.getItem('motion');if(m==='off'||(m!=='on'&&window.matchMedia('(prefers-reduced-motion: reduce)').matches))d.classList.add('motion-off');}catch(e){}})();</script>
+<link rel="preload" as="image" href="assets/profile.webp" type="image/webp" fetchpriority="high">
 <style>
   /* Statischer Inhalt für Crawler und Besucher ohne JavaScript (siehe tools/build.mjs) */
   .dc-js #static-content { display: none; }
@@ -163,10 +164,21 @@
 <x-dc>
 <helmet>
 <link rel="stylesheet" href="./fonts/fonts.css">
-<script src="image-slot.js"></script>
+<script src="image-slot.js?v=2"></script>
 <style>
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
+  /* Animationen aus: per Schalter oder Systemeinstellung "Bewegung reduzieren" (WCAG 2.2.2 / 2.3.3) */
+  html.motion-off { scroll-behavior: auto; }
+  html.motion-off *, html.motion-off *::before, html.motion-off *::after { animation: none !important; }
+  html.motion-off .caret { visibility: hidden; }
+  html.motion-off #contact form input:has(+ p.field-err), html.motion-off #contact form textarea:has(+ p.field-err) { border-color: #f87171 !important; }
+  html.motion-off #contact form label span[style*="privacyBlink"] { color: #f87171; }
+  /* sichtbarer Tastaturfokus (WCAG 2.4.7) */
+  a:focus-visible, button:focus-visible, image-slot:focus-visible, [tabindex]:not([tabindex="-1"]):focus-visible { outline: 2px solid #34d399 !important; outline-offset: 3px; }
+  input:focus-visible, textarea:focus-visible { outline: 2px solid #34d399 !important; outline-offset: 2px; }
+  .skip-link { position: fixed; top: 10px; left: 10px; z-index: 10000; padding: 10px 16px; border-radius: 10px; background: #34d399; color: #08230a; font-weight: 700; text-decoration: none; transform: translateY(-160%); transition: transform .2s; }
+  .skip-link:focus { transform: none; }
   body { margin: 0; background: #070a0b; color: #e9efee; font-family: 'Manrope', system-ui, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: hidden; -webkit-text-size-adjust: 100%; }
   ::selection { background: rgba(52,211,153,0.28); color: #fff; }
   ::-webkit-scrollbar { width: 10px; }
@@ -213,7 +225,7 @@
   /* portfolio lightbox (appended to body, so colours are literal instead of root vars) */
   #portfolio image-slot[src]:not([data-editable]) { cursor: zoom-in; }
   .lb { position: fixed; inset: 0; z-index: 9990; display: flex; align-items: center; justify-content: center; padding: 56px 64px; background: rgba(4,6,7,0.92); backdrop-filter: blur(6px); opacity: 0; visibility: hidden; transition: opacity .25s ease, visibility .25s; }
-  .lb.lb-open { opacity: 1; visibility: visible; }
+  .lb.lb-open { opacity: 1; visibility: visible; transition: opacity .25s ease, visibility 0s; }
   .lb-img { max-width: 100%; max-height: 100%; border-radius: 12px; border: 1px solid rgba(255,255,255,0.09); box-shadow: 0 30px 80px rgba(0,0,0,0.6); }
   .lb-btn { position: absolute; display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; border: 1px solid rgba(255,255,255,0.09); border-radius: 50%; background: rgba(255,255,255,0.04); color: #e9efee; font-size: 26px; line-height: 1; cursor: pointer; transition: border-color .2s, color .2s; }
   .lb-btn:hover { border-color: #34d399; color: #34d399; }
@@ -259,7 +271,7 @@
   <!-- animated background -->
   <div style="position: fixed; top: -12%; left: -8%; width: 46vw; height: 46vw; max-width: 620px; max-height: 620px; border-radius: 50%; background: radial-gradient(circle, rgba(52,211,153,0.07), transparent 70%); filter: blur(46px); z-index: 0; pointer-events: none; animation: floatBlob 22s ease-in-out infinite;"></div>
   <div style="position: fixed; bottom: -16%; right: -10%; width: 52vw; height: 52vw; max-width: 700px; max-height: 700px; border-radius: 50%; background: radial-gradient(circle, rgba(52,211,153,0.05), transparent 70%); filter: blur(54px); z-index: 0; pointer-events: none; animation: floatBlob2 28s ease-in-out infinite;"></div>
-  <canvas ref="{{ canvasRef }}" style="position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none;"></canvas>
+  <canvas ref="{{ canvasRef }}" aria-hidden="true" style="position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none;"></canvas>
 
   <!-- custom cursor -->
   <div class="cc-cursor" ref="{{ cursorRingRef }}" style="position: fixed; top: 0; left: 0; width: 240px; height: 240px; border-radius: 50%; background: radial-gradient(circle, rgba(52,211,153,0.05), rgba(52,211,153,0.02) 40%, transparent 70%); transform: translate(-50%,-50%); pointer-events: none; z-index: 9999; transition: opacity .3s ease, width .3s ease, height .3s ease; mix-blend-mode: screen; opacity: 0.9;"></div>
@@ -270,7 +282,8 @@
   </div>
 
   <!-- NAV -->
-  <nav id="main-nav" style="position: fixed; top: 0; left: 0; right: 0; z-index: 150; backdrop-filter: blur(14px); background: rgba(7,10,11,0.80); border-bottom: 1px solid var(--border);">
+  <nav id="main-nav" aria-label="{{ t.nav.navAria }}" style="position: fixed; top: 0; left: 0; right: 0; z-index: 150; backdrop-filter: blur(14px); background: rgba(7,10,11,0.80); border-bottom: 1px solid var(--border);">
+    <a href="#main" class="skip-link">{{ t.nav.skip }}</a>
     <div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px clamp(20px, 5vw, 64px);">
       <a href="#top" data-hover style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 19px; letter-spacing: -0.01em; transition: color .2s, text-shadow .2s;" style-hover="color: var(--green); text-shadow: 0 0 14px rgba(52,211,153,0.5);"><img class="nav-logo-icon" src="./favicon.svg" alt="Enver Shala"><span class="nav-logo-text">Enver Shala</span></a>
       <div class="nav-links" style="display: flex; align-items: center; gap: clamp(14px, 2vw, 30px); flex-wrap: wrap; justify-content: flex-end;">
@@ -279,9 +292,10 @@
         <a href="#portfolio" data-hover style="text-decoration: none; color: var(--muted); font-size: 14px; font-weight: 500; transition: color .2s, text-shadow .2s;" style-hover="color: var(--text); text-shadow: 0 0 12px rgba(255,255,255,0.5);">{{ t.nav.portfolio }}</a>
         <a href="#certificates" data-hover style="text-decoration: none; color: var(--muted); font-size: 14px; font-weight: 500; transition: color .2s, text-shadow .2s;" style-hover="color: var(--text); text-shadow: 0 0 12px rgba(255,255,255,0.5);">{{ t.nav.certs }}</a>
         <a href="#contact" data-hover style="text-decoration: none; color: var(--muted); font-size: 14px; font-weight: 500; transition: color .2s, text-shadow .2s;" style-hover="color: var(--text); text-shadow: 0 0 12px rgba(255,255,255,0.5);">{{ t.nav.contact }}</a>
-        <button data-hover onClick="{{ toggleLang }}" style="display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border: 1px solid var(--border); background: var(--surface); color: var(--text); border-radius: 9px; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 500; cursor: pointer; transition: border-color .2s, color .2s, transform .2s;" style-hover="border-color: var(--green); color: var(--green); transform: scale(1.06);"><sc-if value="{{ isDe }}" hint-placeholder-val="{{ true }}"><svg width="16" height="11" viewBox="0 0 60 30" preserveAspectRatio="none" aria-hidden="true" style="display:block; flex-shrink:0; border-radius:2px; box-shadow: 0 0 0 1px rgba(255,255,255,0.12);"><rect width="60" height="30" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#FFFFFF" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#C8102E" stroke-width="2"/><path d="M30,0 V30 M0,15 H60" stroke="#FFFFFF" stroke-width="10"/><path d="M30,0 V30 M0,15 H60" stroke="#C8102E" stroke-width="6"/></svg></sc-if><sc-if value="{{ !isDe }}" hint-placeholder-val="{{ false }}"><svg width="16" height="11" viewBox="0 0 5 3" aria-hidden="true" style="display:block; flex-shrink:0; border-radius:2px; box-shadow: 0 0 0 1px rgba(255,255,255,0.12);"><rect y="0" width="5" height="1" fill="#000000"/><rect y="1" width="5" height="1" fill="#DD0000"/><rect y="2" width="5" height="1" fill="#FFCE00"/></svg></sc-if>{{ langLabel }}</button>
+        <button data-hover onClick="{{ toggleMotion }}" aria-label="{{ motionLabel }}" title="{{ motionLabel }}" style="display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 30px; padding: 0; border: 1px solid var(--border); background: var(--surface); color: var(--text); border-radius: 9px; cursor: pointer; transition: border-color .2s, color .2s, transform .2s;" style-hover="border-color: var(--green); color: var(--green); transform: scale(1.06);"><sc-if value="{{ motionOn }}"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" fill="currentColor" style="display:block;"><rect x="3" y="2" width="3" height="10" rx="1"/><rect x="8" y="2" width="3" height="10" rx="1"/></svg></sc-if><sc-if value="{{ !motionOn }}"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" fill="currentColor" style="display:block;"><path d="M4 2.2 12 7 4 11.8Z"/></svg></sc-if></button>
+        <button data-hover onClick="{{ toggleLang }}" aria-label="{{ t.nav.langAria }}" style="display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border: 1px solid var(--border); background: var(--surface); color: var(--text); border-radius: 9px; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 500; cursor: pointer; transition: border-color .2s, color .2s, transform .2s;" style-hover="border-color: var(--green); color: var(--green); transform: scale(1.06);"><sc-if value="{{ isDe }}" hint-placeholder-val="{{ true }}"><svg width="16" height="11" viewBox="0 0 60 30" preserveAspectRatio="none" aria-hidden="true" style="display:block; flex-shrink:0; border-radius:2px; box-shadow: 0 0 0 1px rgba(255,255,255,0.12);"><rect width="60" height="30" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#FFFFFF" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#C8102E" stroke-width="2"/><path d="M30,0 V30 M0,15 H60" stroke="#FFFFFF" stroke-width="10"/><path d="M30,0 V30 M0,15 H60" stroke="#C8102E" stroke-width="6"/></svg></sc-if><sc-if value="{{ !isDe }}" hint-placeholder-val="{{ false }}"><svg width="16" height="11" viewBox="0 0 5 3" aria-hidden="true" style="display:block; flex-shrink:0; border-radius:2px; box-shadow: 0 0 0 1px rgba(255,255,255,0.12);"><rect y="0" width="5" height="1" fill="#000000"/><rect y="1" width="5" height="1" fill="#DD0000"/><rect y="2" width="5" height="1" fill="#FFCE00"/></svg></sc-if>{{ langLabel }}</button>
       </div>
-      <button class="nav-burger" onClick="{{ toggleMenu }}" aria-label="Menu" style="display: none; align-items: center; justify-content: center; width: 34px; height: 34px; padding: 0; background: none; border: 1px solid var(--border); color: var(--text); border-radius: 8px; cursor: pointer; transition: border-color .2s, color .2s; flex-shrink: 0;">
+      <button class="nav-burger" onClick="{{ toggleMenu }}" aria-label="{{ t.nav.menu }}" aria-expanded="{{ menuExpanded }}" aria-controls="nav-mobile-menu" style="display: none; align-items: center; justify-content: center; width: 34px; height: 34px; padding: 0; background: none; border: 1px solid var(--border); color: var(--text); border-radius: 8px; cursor: pointer; transition: border-color .2s, color .2s; flex-shrink: 0;">
         <svg class="burger-icon" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="2" y1="4.5" x2="16" y2="4.5"/><line x1="2" y1="9" x2="16" y2="9"/><line x1="2" y1="13.5" x2="16" y2="13.5"/></svg>
         <svg class="close-icon" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="3" y1="3" x2="15" y2="15"/><line x1="15" y1="3" x2="3" y2="15"/></svg>
       </button>
@@ -292,12 +306,14 @@
       <a href="#portfolio" data-hover style="display: block; text-decoration: none; color: var(--muted); font-size: 15px; font-weight: 500; padding: 13px 4px; border-bottom: 1px solid rgba(255,255,255,0.05); transition: color .2s, text-shadow .2s;" style-hover="color: var(--text); text-shadow: 0 0 12px rgba(255,255,255,0.5);">{{ t.nav.portfolio }}</a>
       <a href="#certificates" data-hover style="display: block; text-decoration: none; color: var(--muted); font-size: 15px; font-weight: 500; padding: 13px 4px; border-bottom: 1px solid rgba(255,255,255,0.05); transition: color .2s, text-shadow .2s;" style-hover="color: var(--text); text-shadow: 0 0 12px rgba(255,255,255,0.5);">{{ t.nav.certs }}</a>
       <a href="#contact" data-hover style="display: block; text-decoration: none; color: var(--muted); font-size: 15px; font-weight: 500; padding: 13px 4px; transition: color .2s, text-shadow .2s;" style-hover="color: var(--text); text-shadow: 0 0 12px rgba(255,255,255,0.5);">{{ t.nav.contact }}</a>
-      <div style="margin-top: 14px;">
-        <button onClick="{{ toggleLang }}" style="display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; border: 1px solid var(--border); background: var(--surface); color: var(--text); border-radius: 9px; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 500; cursor: pointer; transition: border-color .2s, color .2s;"><sc-if value="{{ isDe }}" hint-placeholder-val="{{ true }}"><svg width="16" height="11" viewBox="0 0 60 30" preserveAspectRatio="none" aria-hidden="true" style="display:block; flex-shrink:0; border-radius:2px; box-shadow: 0 0 0 1px rgba(255,255,255,0.12);"><rect width="60" height="30" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#FFFFFF" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#C8102E" stroke-width="2"/><path d="M30,0 V30 M0,15 H60" stroke="#FFFFFF" stroke-width="10"/><path d="M30,0 V30 M0,15 H60" stroke="#C8102E" stroke-width="6"/></svg></sc-if><sc-if value="{{ !isDe }}" hint-placeholder-val="{{ false }}"><svg width="16" height="11" viewBox="0 0 5 3" aria-hidden="true" style="display:block; flex-shrink:0; border-radius:2px; box-shadow: 0 0 0 1px rgba(255,255,255,0.12);"><rect y="0" width="5" height="1" fill="#000000"/><rect y="1" width="5" height="1" fill="#DD0000"/><rect y="2" width="5" height="1" fill="#FFCE00"/></svg></sc-if>{{ langLabel }}</button>
+      <div style="margin-top: 14px; display: flex; gap: 10px;">
+        <button onClick="{{ toggleMotion }}" aria-label="{{ motionLabel }}" title="{{ motionLabel }}" style="display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 32px; padding: 0; border: 1px solid var(--border); background: var(--surface); color: var(--text); border-radius: 9px; cursor: pointer;"><sc-if value="{{ motionOn }}"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" fill="currentColor" style="display:block;"><rect x="3" y="2" width="3" height="10" rx="1"/><rect x="8" y="2" width="3" height="10" rx="1"/></svg></sc-if><sc-if value="{{ !motionOn }}"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" fill="currentColor" style="display:block;"><path d="M4 2.2 12 7 4 11.8Z"/></svg></sc-if></button>
+        <button onClick="{{ toggleLang }}" aria-label="{{ t.nav.langAria }}" style="display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; border: 1px solid var(--border); background: var(--surface); color: var(--text); border-radius: 9px; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 500; cursor: pointer; transition: border-color .2s, color .2s;"><sc-if value="{{ isDe }}" hint-placeholder-val="{{ true }}"><svg width="16" height="11" viewBox="0 0 60 30" preserveAspectRatio="none" aria-hidden="true" style="display:block; flex-shrink:0; border-radius:2px; box-shadow: 0 0 0 1px rgba(255,255,255,0.12);"><rect width="60" height="30" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#FFFFFF" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#C8102E" stroke-width="2"/><path d="M30,0 V30 M0,15 H60" stroke="#FFFFFF" stroke-width="10"/><path d="M30,0 V30 M0,15 H60" stroke="#C8102E" stroke-width="6"/></svg></sc-if><sc-if value="{{ !isDe }}" hint-placeholder-val="{{ false }}"><svg width="16" height="11" viewBox="0 0 5 3" aria-hidden="true" style="display:block; flex-shrink:0; border-radius:2px; box-shadow: 0 0 0 1px rgba(255,255,255,0.12);"><rect y="0" width="5" height="1" fill="#000000"/><rect y="1" width="5" height="1" fill="#DD0000"/><rect y="2" width="5" height="1" fill="#FFCE00"/></svg></sc-if>{{ langLabel }}</button>
       </div>
     </div>
   </nav>
 
+  <main id="main" style="display: block;">
   <!-- HERO -->
   <section id="top" data-screen-label="Hero" ref="{{ heroRef }}" style="position: relative; z-index: 1; display: flex; align-items: center; padding-left: clamp(20px, 5vw, 64px); padding-right: clamp(20px, 5vw, 64px); max-width: 1280px; margin: 0 auto;">
     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: clamp(30px, 5vw, 70px); align-items: center; width: 100%;">
@@ -307,7 +323,7 @@
         <div data-parallax="0.5" style="position: absolute; width: 60%; height: 70%; left: 6%; border-radius: 50%; background: radial-gradient(circle, rgba(var(--purple-rgb),0.55), transparent 65%); filter: blur(36px); animation: floatBlob2 20s ease-in-out infinite;"></div>
         <div data-parallax="0.35" style="position: absolute; width: 66%; height: 78%; right: 2%; border-radius: 50%; background: radial-gradient(circle, rgba(var(--green-rgb),0.5), transparent 62%); filter: blur(34px); animation: floatBlob 17s ease-in-out infinite;"></div>
         <div data-parallax="0.15" style="position: relative; z-index: 2; padding: 6px; border-radius: 50%; background: linear-gradient(135deg, #34d399, #14705a); box-shadow: 0 24px 64px rgba(0,0,0,0.55), 0 0 50px rgba(52,211,153,0.25);">
-          <image-slot id="hero-photo" src="assets/profile.png" fit="cover" shape="circle" placeholder="Dein Foto hier ablegen" style="display: block; width: min(70vw, 300px); height: min(70vw, 300px);"></image-slot>
+          <image-slot id="hero-photo" src="assets/profile.webp" alt="{{ t.alt.hero }}" fit="cover" shape="circle" placeholder="Dein Foto hier ablegen" style="display: block; width: min(70vw, 300px); height: min(70vw, 300px);"></image-slot>
         </div>
       </div>
 
@@ -317,7 +333,7 @@
         <h1 data-parallax="0.15" style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(2.6rem, 7vw, 5.2rem); line-height: 0.98; letter-spacing: -0.03em; color: var(--text);">Enver Shala</h1>
         <div data-parallax="0.2" style="margin: 14px 0 0; display: flex; align-items: baseline; gap: 4px; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: clamp(1.2rem, 3.4vw, 2.2rem); line-height: 1.1; text-transform: uppercase; letter-spacing: 0.01em; min-height: 1.32em;">
           <span ref="{{ roleRef }}" style="color: var(--purple);"></span>
-          <span style="display: inline-block; width: 3px; height: 0.95em; background: var(--purple); transform: translateY(0.1em); animation: blink 1s steps(1) infinite;"></span>
+          <span class="caret" aria-hidden="true" style="display: inline-block; width: 3px; height: 0.95em; background: var(--purple); transform: translateY(0.1em); animation: blink 1s steps(1) infinite;"></span>
         </div>
         <div data-parallax="0.3" style="margin-top: 34px;">
           <a href="#contact" data-hover style="display: inline-flex; align-items: center; gap: 10px; padding: 15px 30px; background: var(--green); color: #08230a; text-decoration: none; border-radius: 12px; font-weight: 700; font-size: 16px; transition: transform .2s, box-shadow .2s, filter .2s; box-shadow: 0 10px 34px rgba(52,211,153,0.3);" style-hover="transform: scale(1.04) translateY(-2px); box-shadow: 0 14px 44px rgba(52,211,153,0.45); filter: brightness(1.12);">{{ t.hero.cta }}</a>
@@ -366,7 +382,7 @@
       <div class="about-photo-wrap" data-reveal style="position: relative; display: flex; justify-content: center; align-items: center; min-height: 340px;">
         <div style="position: absolute; width: 70%; height: 80%; right: 0; border-radius: 50%; background: radial-gradient(circle, rgba(var(--purple-rgb),0.4), transparent 65%); filter: blur(34px);"></div>
         <div style="position: relative; z-index: 2; padding: 6px; border: 2px solid var(--green); border-radius: 50%; box-shadow: 0 0 40px rgba(52,211,153,0.25);">
-          <image-slot id="about-photo" src="assets/profile.png" shape="circle" placeholder="Foto" style="display: block; width: clamp(220px, 30vw, 300px); height: clamp(220px, 30vw, 300px);"></image-slot>
+          <image-slot id="about-photo" src="assets/profile.webp" shape="circle" placeholder="Foto" style="display: block; width: clamp(220px, 30vw, 300px); height: clamp(220px, 30vw, 300px);"></image-slot>
         </div>
       </div>
     </div>
@@ -493,17 +509,17 @@
       <div class="proj-gallery" style="display: flex; flex-direction: column; gap: 12px;">
         <div data-hover class="hv-ring" style="border: 1px solid var(--border); border-radius: 16px; overflow: hidden; background: var(--surface2); transition: border-color .3s, transform .3s; box-shadow: 0 20px 50px rgba(0,0,0,0.35);" style-hover="transform: translateY(-5px);">
           <div style="padding: 10px 16px; border-bottom: 1px solid var(--border); font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.04em; color: var(--muted);">vizpatch</div>
-          <div style="aspect-ratio: 1600/835;"><image-slot id="proj1-img1" src="assets/vizpatch-outlook.png" shape="rect" fit="cover" placeholder="Hauptscreenshot" style="display: block; width: 100%; height: 100%;"></image-slot></div>
+          <div style="aspect-ratio: 1600/835;"><image-slot id="proj1-img1" src="assets/vizpatch-outlook.webp" alt="{{ t.alt.p1i1 }}" aria-label="{{ t.alt.p1i1 }}" role="button" tabindex="0" aria-haspopup="dialog" shape="rect" fit="cover" placeholder="Hauptscreenshot" style="display: block; width: 100%; height: 100%;"></image-slot></div>
         </div>
         <div style="display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 12px;">
           <div data-hover class="hv-ring" style="border: 1px solid var(--border); border-radius: 10px; overflow: hidden; background: var(--surface2); transition: border-color .3s, transform .3s;" style-hover="transform: translateY(-3px);">
-            <div style="aspect-ratio: 403/805;"><image-slot id="proj1-img2" src="assets/vizpatch-chat-1.png" shape="rect" fit="cover" placeholder="Screenshot 2" style="display: block; width: 100%; height: 100%;"></image-slot></div>
+            <div style="aspect-ratio: 403/805;"><image-slot id="proj1-img2" src="assets/vizpatch-chat-1.webp" alt="{{ t.alt.p1i2 }}" aria-label="{{ t.alt.p1i2 }}" role="button" tabindex="0" aria-haspopup="dialog" shape="rect" fit="cover" placeholder="Screenshot 2" style="display: block; width: 100%; height: 100%;"></image-slot></div>
           </div>
           <div data-hover class="hv-ring" style="border: 1px solid var(--border); border-radius: 10px; overflow: hidden; background: var(--surface2); transition: border-color .3s, transform .3s;" style-hover="transform: translateY(-3px);">
-            <div style="aspect-ratio: 403/805;"><image-slot id="proj1-img3" src="assets/vizpatch-chat-2.png" shape="rect" fit="cover" placeholder="Screenshot 3" style="display: block; width: 100%; height: 100%;"></image-slot></div>
+            <div style="aspect-ratio: 403/805;"><image-slot id="proj1-img3" src="assets/vizpatch-chat-2.webp" alt="{{ t.alt.p1i3 }}" aria-label="{{ t.alt.p1i3 }}" role="button" tabindex="0" aria-haspopup="dialog" shape="rect" fit="cover" placeholder="Screenshot 3" style="display: block; width: 100%; height: 100%;"></image-slot></div>
           </div>
           <div data-hover class="hv-ring" style="border: 1px solid var(--border); border-radius: 10px; overflow: hidden; background: var(--surface2); transition: border-color .3s, transform .3s;" style-hover="transform: translateY(-3px);">
-            <div style="aspect-ratio: 403/805;"><image-slot id="proj1-img4" src="assets/vizpatch-chat-3.png" shape="rect" fit="cover" placeholder="Screenshot 4" style="display: block; width: 100%; height: 100%;"></image-slot></div>
+            <div style="aspect-ratio: 403/805;"><image-slot id="proj1-img4" src="assets/vizpatch-chat-3.webp" alt="{{ t.alt.p1i4 }}" aria-label="{{ t.alt.p1i4 }}" role="button" tabindex="0" aria-haspopup="dialog" shape="rect" fit="cover" placeholder="Screenshot 4" style="display: block; width: 100%; height: 100%;"></image-slot></div>
           </div>
         </div>
       </div>
@@ -519,20 +535,20 @@
       <div class="proj-gallery" style="display: flex; flex-direction: column; gap: 12px;">
         <div data-hover class="hv-ring" style="border: 1px solid var(--border); border-radius: 16px; overflow: hidden; background: var(--surface2); transition: border-color .3s, transform .3s; box-shadow: 0 20px 50px rgba(0,0,0,0.35);" style-hover="transform: translateY(-5px);">
           <div style="padding: 10px 16px; border-bottom: 1px solid var(--border); font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.04em; color: var(--muted);">vizlock</div>
-          <div style="aspect-ratio: 1780/852;"><image-slot id="proj2-img1" src="assets/vizlock-open.png" shape="rect" fit="cover" placeholder="Hauptscreenshot" style="display: block; width: 100%; height: 100%;"></image-slot></div>
+          <div style="aspect-ratio: 1780/852;"><image-slot id="proj2-img1" src="assets/vizlock-open.webp" alt="{{ t.alt.p2i1 }}" aria-label="{{ t.alt.p2i1 }}" role="button" tabindex="0" aria-haspopup="dialog" shape="rect" fit="cover" placeholder="Hauptscreenshot" style="display: block; width: 100%; height: 100%;"></image-slot></div>
         </div>
         <div style="display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 12px;">
           <div data-hover class="hv-ring" style="border: 1px solid var(--border); border-radius: 10px; overflow: hidden; background: var(--surface2); transition: border-color .3s, transform .3s;" style-hover="transform: translateY(-3px);">
-            <div style="aspect-ratio: 16/10;"><image-slot id="proj2-img2" src="assets/vizlock-menu.png" shape="rect" fit="cover" placeholder="Screenshot 2" style="display: block; width: 100%; height: 100%;"></image-slot></div>
+            <div style="aspect-ratio: 16/10;"><image-slot id="proj2-img2" src="assets/vizlock-menu.webp" alt="{{ t.alt.p2i2 }}" aria-label="{{ t.alt.p2i2 }}" role="button" tabindex="0" aria-haspopup="dialog" shape="rect" fit="cover" placeholder="Screenshot 2" style="display: block; width: 100%; height: 100%;"></image-slot></div>
           </div>
           <div data-hover class="hv-ring" style="border: 1px solid var(--border); border-radius: 10px; overflow: hidden; background: var(--surface2); transition: border-color .3s, transform .3s;" style-hover="transform: translateY(-3px);">
-            <div style="aspect-ratio: 16/10;"><image-slot id="proj2-img3" src="assets/vizlock-password.png" shape="rect" fit="cover" placeholder="Screenshot 3" style="display: block; width: 100%; height: 100%;"></image-slot></div>
+            <div style="aspect-ratio: 16/10;"><image-slot id="proj2-img3" src="assets/vizlock-password.webp" alt="{{ t.alt.p2i3 }}" aria-label="{{ t.alt.p2i3 }}" role="button" tabindex="0" aria-haspopup="dialog" shape="rect" fit="cover" placeholder="Screenshot 3" style="display: block; width: 100%; height: 100%;"></image-slot></div>
           </div>
           <div data-hover class="hv-ring" style="border: 1px solid var(--border); border-radius: 10px; overflow: hidden; background: var(--surface2); transition: border-color .3s, transform .3s;" style-hover="transform: translateY(-3px);">
-            <div style="aspect-ratio: 16/10;"><image-slot id="proj2-img4" src="assets/vizlock-before-after.png" shape="rect" fit="cover" placeholder="Screenshot 4" style="display: block; width: 100%; height: 100%;"></image-slot></div>
+            <div style="aspect-ratio: 16/10;"><image-slot id="proj2-img4" src="assets/vizlock-before-after.webp" alt="{{ t.alt.p2i4 }}" aria-label="{{ t.alt.p2i4 }}" role="button" tabindex="0" aria-haspopup="dialog" shape="rect" fit="cover" placeholder="Screenshot 4" style="display: block; width: 100%; height: 100%;"></image-slot></div>
           </div>
           <div data-hover class="hv-ring" style="border: 1px solid var(--border); border-radius: 10px; overflow: hidden; background: var(--surface2); transition: border-color .3s, transform .3s;" style-hover="transform: translateY(-3px);">
-            <div style="aspect-ratio: 16/10;"><image-slot id="proj2-img5" src="assets/vizlock-choice.png" shape="rect" fit="cover" placeholder="Screenshot 5" style="display: block; width: 100%; height: 100%;"></image-slot></div>
+            <div style="aspect-ratio: 16/10;"><image-slot id="proj2-img5" src="assets/vizlock-choice.webp" alt="{{ t.alt.p2i5 }}" aria-label="{{ t.alt.p2i5 }}" role="button" tabindex="0" aria-haspopup="dialog" shape="rect" fit="cover" placeholder="Screenshot 5" style="display: block; width: 100%; height: 100%;"></image-slot></div>
           </div>
         </div>
       </div>
@@ -548,21 +564,21 @@
       <div class="proj-gallery" style="display: flex; flex-direction: column; gap: 12px;">
         <div data-hover class="hv-ring" style="border: 1px solid var(--border); border-radius: 16px; overflow: hidden; background: var(--surface2); transition: border-color .3s, transform .3s; box-shadow: 0 20px 50px rgba(0,0,0,0.35);" style-hover="transform: translateY(-5px);">
           <div style="padding: 10px 16px; border-bottom: 1px solid var(--border); font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.04em; color: var(--muted);">praxis-website</div>
-          <div style="aspect-ratio: 16/10;"><image-slot id="proj3-img1" src="assets/praxis-hero.webp" shape="rect" fit="cover" placeholder="Hauptscreenshot" style="display: block; width: 100%; height: 100%;"></image-slot></div>
+          <div style="aspect-ratio: 16/10;"><image-slot id="proj3-img1" src="assets/praxis-hero.webp" alt="{{ t.alt.p3i1 }}" aria-label="{{ t.alt.p3i1 }}" role="button" tabindex="0" aria-haspopup="dialog" shape="rect" fit="cover" placeholder="Hauptscreenshot" style="display: block; width: 100%; height: 100%;"></image-slot></div>
         </div>
         <!-- the portrait mobile shot gets a narrow column so all thumbnails share one row height -->
         <div style="display: grid; grid-template-columns: 0.29fr 1fr 1fr 1fr; gap: 12px;">
           <div data-hover class="hv-ring" style="border: 1px solid var(--border); border-radius: 10px; overflow: hidden; background: var(--surface2); transition: border-color .3s, transform .3s;" style-hover="transform: translateY(-3px);">
-            <div style="height: 100%;"><image-slot id="proj3-img2" src="assets/praxis-mobil.webp" shape="rect" fit="cover" placeholder="Screenshot 2" style="display: block; width: 100%; height: 100%;"></image-slot></div>
+            <div style="height: 100%;"><image-slot id="proj3-img2" src="assets/praxis-mobil.webp" alt="{{ t.alt.p3i2 }}" aria-label="{{ t.alt.p3i2 }}" role="button" tabindex="0" aria-haspopup="dialog" shape="rect" fit="cover" placeholder="Screenshot 2" style="display: block; width: 100%; height: 100%;"></image-slot></div>
           </div>
           <div data-hover class="hv-ring" style="border: 1px solid var(--border); border-radius: 10px; overflow: hidden; background: var(--surface2); transition: border-color .3s, transform .3s;" style-hover="transform: translateY(-3px);">
-            <div style="aspect-ratio: 16/10;"><image-slot id="proj3-img3" src="assets/praxis-termin.webp" shape="rect" fit="cover" placeholder="Screenshot 3" style="display: block; width: 100%; height: 100%;"></image-slot></div>
+            <div style="aspect-ratio: 16/10;"><image-slot id="proj3-img3" src="assets/praxis-termin.webp" alt="{{ t.alt.p3i3 }}" aria-label="{{ t.alt.p3i3 }}" role="button" tabindex="0" aria-haspopup="dialog" shape="rect" fit="cover" placeholder="Screenshot 3" style="display: block; width: 100%; height: 100%;"></image-slot></div>
           </div>
           <div data-hover class="hv-ring" style="border: 1px solid var(--border); border-radius: 10px; overflow: hidden; background: var(--surface2); transition: border-color .3s, transform .3s;" style-hover="transform: translateY(-3px);">
-            <div style="aspect-ratio: 16/10;"><image-slot id="proj3-img4" src="assets/praxis-cms-liste.webp" shape="rect" fit="cover" placeholder="Screenshot 4" style="display: block; width: 100%; height: 100%;"></image-slot></div>
+            <div style="aspect-ratio: 16/10;"><image-slot id="proj3-img4" src="assets/praxis-cms-liste.webp" alt="{{ t.alt.p3i4 }}" aria-label="{{ t.alt.p3i4 }}" role="button" tabindex="0" aria-haspopup="dialog" shape="rect" fit="cover" placeholder="Screenshot 4" style="display: block; width: 100%; height: 100%;"></image-slot></div>
           </div>
           <div data-hover class="hv-ring" style="border: 1px solid var(--border); border-radius: 10px; overflow: hidden; background: var(--surface2); transition: border-color .3s, transform .3s;" style-hover="transform: translateY(-3px);">
-            <div style="aspect-ratio: 16/10;"><image-slot id="proj3-img5" src="assets/praxis-cms-detail.webp" shape="rect" fit="cover" placeholder="Screenshot 5" style="display: block; width: 100%; height: 100%;"></image-slot></div>
+            <div style="aspect-ratio: 16/10;"><image-slot id="proj3-img5" src="assets/praxis-cms-detail.webp" alt="{{ t.alt.p3i5 }}" aria-label="{{ t.alt.p3i5 }}" role="button" tabindex="0" aria-haspopup="dialog" shape="rect" fit="cover" placeholder="Screenshot 5" style="display: block; width: 100%; height: 100%;"></image-slot></div>
           </div>
         </div>
       </div>
@@ -634,17 +650,17 @@
         </sc-if>
         <sc-if value="{{ notSent }}" hint-placeholder-val="{{ true }}">
           <div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;"><input type="text" name="website" tabindex="-1" autocomplete="off" /></div>
-          <input type="text" name="name" required maxlength="100" placeholder="{{ t.contact.namePh }}" onInput="{{ onFieldInput }}" onBlur="{{ onFieldBlur }}" data-hover style="padding: 16px 18px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; color: var(--text); font-family: 'Manrope', sans-serif; font-size: 15px; outline: none; transition: border-color .2s;" style-focus="border-color: var(--purple);" />
+          <input type="text" name="name" aria-label="{{ t.contact.namePh }}" aria-invalid="{{ nameErr }}" autocomplete="name" required maxlength="100" placeholder="{{ t.contact.namePh }}" onInput="{{ onFieldInput }}" onBlur="{{ onFieldBlur }}" data-hover style="padding: 16px 18px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; color: var(--text); font-family: 'Manrope', sans-serif; font-size: 15px; outline: none; transition: border-color .2s;" style-focus="border-color: var(--purple);" />
           <sc-if value="{{ nameErr }}" hint-placeholder-val="{{ false }}">
-            <p class="field-err">{{ t.contact.errName }}</p>
+            <p class="field-err" role="alert">{{ t.contact.errName }}</p>
           </sc-if>
-          <input type="email" name="email" required maxlength="254" placeholder="{{ t.contact.emailPh }}" onInput="{{ onFieldInput }}" onBlur="{{ onFieldBlur }}" data-hover style="padding: 16px 18px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; color: var(--text); font-family: 'Manrope', sans-serif; font-size: 15px; outline: none; transition: border-color .2s;" style-focus="border-color: var(--purple);" />
+          <input type="email" name="email" aria-label="{{ t.contact.emailPh }}" aria-invalid="{{ emailErr }}" autocomplete="email" required maxlength="254" placeholder="{{ t.contact.emailPh }}" onInput="{{ onFieldInput }}" onBlur="{{ onFieldBlur }}" data-hover style="padding: 16px 18px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; color: var(--text); font-family: 'Manrope', sans-serif; font-size: 15px; outline: none; transition: border-color .2s;" style-focus="border-color: var(--purple);" />
           <sc-if value="{{ emailErr }}" hint-placeholder-val="{{ false }}">
-            <p class="field-err">{{ t.contact.errEmail }}</p>
+            <p class="field-err" role="alert">{{ t.contact.errEmail }}</p>
           </sc-if>
-          <textarea name="message" required maxlength="5000" rows="5" placeholder="{{ t.contact.msgPh }}" onInput="{{ onFieldInput }}" onBlur="{{ onFieldBlur }}" data-hover style="padding: 16px 18px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; color: var(--text); font-family: 'Manrope', sans-serif; font-size: 15px; outline: none; resize: vertical; transition: border-color .2s;" style-focus="border-color: var(--purple);"></textarea>
+          <textarea name="message" aria-label="{{ t.contact.msgPh }}" aria-invalid="{{ msgErr }}" required maxlength="5000" rows="5" placeholder="{{ t.contact.msgPh }}" onInput="{{ onFieldInput }}" onBlur="{{ onFieldBlur }}" data-hover style="padding: 16px 18px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; color: var(--text); font-family: 'Manrope', sans-serif; font-size: 15px; outline: none; resize: vertical; transition: border-color .2s;" style-focus="border-color: var(--purple);"></textarea>
           <sc-if value="{{ msgErr }}" hint-placeholder-val="{{ false }}">
-            <p class="field-err">{{ t.contact.errMsg }}</p>
+            <p class="field-err" role="alert">{{ t.contact.errMsg }}</p>
           </sc-if>
           <label style="display: flex; align-items: flex-start; gap: 10px; font-size: 13px; line-height: 1.5; color: var(--muted); cursor: pointer;">
             <input type="checkbox" name="privacy" required onChange="{{ onFieldInput }}" style="margin-top: 3px; accent-color: #34d399; width: 16px; height: 16px;" />
@@ -663,6 +679,8 @@
       </form>
     </div>
   </section>
+
+  </main>
 
   <!-- FOOTER -->
   <div style="position: relative; z-index: 1; height: 3px; background: linear-gradient(90deg, var(--purple), var(--green)); box-shadow: 0 0 16px rgba(52,211,153,0.4);"></div>
@@ -689,7 +707,7 @@
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:&quot;100%&quot;,&quot;height&quot;:&quot;100%&quot;}}">
 class Component extends DCLogic {
-  state = { lang: 'de', sent: false, sending: false, sendError: false, menuOpen: false, form: { name: '', email: '', message: '', privacy: false }, touched: {} };
+  state = { lang: 'de', sent: false, sending: false, sendError: false, menuOpen: false, motion: !(typeof document !== 'undefined' && document.documentElement && document.documentElement.classList.contains('motion-off')), form: { name: '', email: '', message: '', privacy: false }, touched: {} };
 
   rootRef = React.createRef();
   canvasRef = React.createRef();
@@ -702,7 +720,7 @@ class Component extends DCLogic {
 
   CONTENT = {
     de: {
-      nav: { about: 'Über mich', skills: 'Skills', portfolio: 'Portfolio', certs: 'Zertifikate', contact: 'Kontakt' },
+      nav: { about: 'Über mich', skills: 'Skills', portfolio: 'Portfolio', certs: 'Zertifikate', contact: 'Kontakt', menu: 'Menü', navAria: 'Hauptnavigation', skip: 'Zum Inhalt springen', langAria: 'EN – Switch to English', motionPause: 'Animationen pausieren', motionPlay: 'Animationen abspielen', lbDialog: 'Bildansicht', lbClose: 'Schließen', lbPrev: 'Vorheriges Bild', lbNext: 'Nächstes Bild' },
       hero: {
         iam: 'Ich bin',
         roles: ['Fullstack-Entwickler', 'KI & Automatisierung', 'DevOps & CI/CD', 'Problemlöser'],
@@ -756,10 +774,27 @@ class Component extends DCLogic {
         errEmail: 'Bitte gib eine gültige E-Mail-Adresse an.',
         errMsg: 'Bitte gib eine Nachricht ein.'
       },
-      footer: { legal: 'Impressum', copy: '© Enver Shala 2026' }
+      footer: { legal: 'Impressum', copy: '© Enver Shala 2026' },
+      alt: {
+        hero: 'Porträt von Enver Shala',
+        p1i1: 'Vizpatch als Chat-Seitenleiste in Outlook: Abgleich von Rechnung und Lieferschein mit gefundener Abweichung',
+        p1i2: 'Vizpatch-Chat: Frage, ob die Rechnung zum Lieferschein passt, darunter der eingescannte Lieferschein',
+        p1i3: 'Vizpatch-Chat: Ergebnis des Abgleichs mit allen Positionen und der Abweichung bei Position 2',
+        p1i4: 'Vizpatch-Chat: 17 von 18 Mails wurden automatisch in vier Unterordner sortiert',
+        p2i1: 'Vizlock: verschlüsselter Ordner geöffnet, ein Lebenslauf wird direkt im PDF-Viewer angezeigt',
+        p2i2: 'Explorer-Kontextmenü mit dem Eintrag „Mit VizLock verschlüsseln“',
+        p2i3: 'Vizlock-Dialog zum Festlegen des Passworts mit Stärkeanzeige und Prüfwort',
+        p2i4: 'Vorher und nachher: Ordner mit lesbaren Dateinamen und dieselben Daten verschlüsselt mit unkenntlichen Namen',
+        p2i5: 'Vizlock-Dialog: verschlüsselten Ordner öffnen oder vollständig entschlüsseln',
+        p3i1: 'Startseite der Praxis-Website mit Öffnungszeiten und Button „Termin vereinbaren“',
+        p3i2: 'Mobile Ansicht der Praxis-Website',
+        p3i3: 'Terminformular mit Kalender, in dem Wochenenden und vergangene Tage gesperrt sind',
+        p3i4: 'Sanity Studio: Liste der Terminanfragen mit Status',
+        p3i5: 'Sanity Studio: Detailansicht einer Terminanfrage'
+      }
     },
     en: {
-      nav: { about: 'About me', skills: 'Skills', portfolio: 'Portfolio', certs: 'Certificates', contact: 'Contact' },
+      nav: { about: 'About me', skills: 'Skills', portfolio: 'Portfolio', certs: 'Certificates', contact: 'Contact', menu: 'Menu', navAria: 'Main navigation', skip: 'Skip to content', langAria: 'DE – Auf Deutsch wechseln', motionPause: 'Pause animations', motionPlay: 'Play animations', lbDialog: 'Image view', lbClose: 'Close', lbPrev: 'Previous image', lbNext: 'Next image' },
       hero: {
         iam: 'I am',
         roles: ['Fullstack Developer', 'AI & Automation', 'DevOps & CI/CD', 'Problem Solver'],
@@ -813,7 +848,24 @@ class Component extends DCLogic {
         errEmail: 'Please enter a valid email address.',
         errMsg: 'Please enter a message.'
       },
-      footer: { legal: 'Legal Notice', copy: '© Enver Shala 2026' }
+      footer: { legal: 'Legal Notice', copy: '© Enver Shala 2026' },
+      alt: {
+        hero: 'Portrait of Enver Shala',
+        p1i1: 'Vizpatch as a chat sidebar in Outlook: invoice and delivery note compared, discrepancy found',
+        p1i2: 'Vizpatch chat: asking whether the invoice matches the delivery note, with the scanned delivery note below',
+        p1i3: 'Vizpatch chat: comparison result listing all items and the discrepancy at item 2',
+        p1i4: 'Vizpatch chat: 17 of 18 emails were automatically sorted into four subfolders',
+        p2i1: 'Vizlock: encrypted folder opened, a CV is shown directly in the PDF viewer',
+        p2i2: 'Explorer context menu with the entry “Encrypt with VizLock”',
+        p2i3: 'Vizlock dialog for setting the password with strength meter and check word',
+        p2i4: 'Before and after: folder with readable file names and the same data encrypted with unrecognisable names',
+        p2i5: 'Vizlock dialog: open the encrypted folder or decrypt it completely',
+        p3i1: 'Practice website home page with opening hours and a “Book an appointment” button',
+        p3i2: 'Mobile view of the practice website',
+        p3i3: 'Appointment form with a calendar in which weekends and past days are blocked',
+        p3i4: 'Sanity Studio: list of appointment requests with status',
+        p3i5: 'Sanity Studio: detail view of an appointment request'
+      }
     }
   };
 
@@ -889,7 +941,26 @@ class Component extends DCLogic {
     this.setState({ lang: next });
     document.documentElement.lang = next;
     if (this.roleRef.current) { this.roleRef.current.textContent = ''; this.roleI = 0; this.charI = 0; this.deleting = false; }
+    if (!this.state.motion && this.roleRef.current) this.roleRef.current.textContent = this.CONTENT[next].hero.roles[0];
   };
+
+  toggleMotion = () => {
+    const on = !this.state.motion;
+    this.setState({ motion: on });
+    document.documentElement.classList.toggle('motion-off', !on);
+    try { localStorage.setItem('motion', on ? 'on' : 'off'); } catch (e) {}
+    if (on) { this.startTyping(); return; }
+    clearTimeout(this._typeTimer);
+    const roles = this.CONTENT[this.state.lang].hero.roles;
+    if (this.roleRef.current) this.roleRef.current.textContent = roles[this.roleI % roles.length];
+    this.showAllRevealed();
+  };
+
+  showAllRevealed() {
+    const root = this.rootRef.current; if (!root) return;
+    root.querySelectorAll('[data-reveal]').forEach((el) => { el.style.opacity = '1'; el.style.transform = 'none'; });
+    root.querySelectorAll('[data-parallax]').forEach((el) => { el.style.transform = 'none'; });
+  }
 
   toggleMenu = () => {
     const open = !this.state.menuOpen;
@@ -988,6 +1059,10 @@ class Component extends DCLogic {
       onFieldBlur: this.onFieldBlur,
       mailClick: this.mailClick,
       t: this.CONTENT[lang],
+      menuExpanded: this.state.menuOpen ? 'true' : 'false',
+      motionOn: this.state.motion,
+      motionLabel: this.CONTENT[lang].nav[this.state.motion ? 'motionPause' : 'motionPlay'],
+      toggleMotion: this.toggleMotion,
       skillGroups: this.SKILL_GROUPS.map((g) => ({ id: g.id, label: this.CONTENT[lang].skills.groups[g.id], items: g.items })),
       certs: this.CERTS[lang],
       langLabel: lang === 'de' ? 'EN ↔' : 'DE ↔',
@@ -1055,13 +1130,14 @@ class Component extends DCLogic {
     box.setAttribute('role', 'dialog');
     box.setAttribute('aria-modal', 'true');
     box.innerHTML = '<img class="lb-img" alt="">'
-      + '<button type="button" class="lb-btn lb-close" aria-label="Schließen">×</button>'
-      + '<button type="button" class="lb-btn lb-prev" aria-label="Vorheriges Bild">‹</button>'
-      + '<button type="button" class="lb-btn lb-next" aria-label="Nächstes Bild">›</button>'
-      + '<span class="lb-count"></span>';
+      + '<button type="button" class="lb-btn lb-close">×</button>'
+      + '<button type="button" class="lb-btn lb-prev">‹</button>'
+      + '<button type="button" class="lb-btn lb-next">›</button>'
+      + '<span class="lb-count" aria-live="polite"></span>';
     document.body.appendChild(box);
     const img = box.querySelector('.lb-img'), count = box.querySelector('.lb-count');
-    let list = [], idx = 0;
+    const btnClose = box.querySelector('.lb-close'), btnPrev = box.querySelector('.lb-prev'), btnNext = box.querySelector('.lb-next');
+    let list = [], alts = [], idx = 0, returnTo = null;
     // the slot's own <img> also covers pictures dropped in via the design tool, not only the src attribute
     const srcOf = (slot) => {
       const inner = slot.shadowRoot && slot.shadowRoot.querySelector('.frame img');
@@ -1070,34 +1146,64 @@ class Component extends DCLogic {
     const show = (i) => {
       idx = (i + list.length) % list.length;
       img.src = list[idx];
+      img.alt = alts[idx] || '';
       count.textContent = (idx + 1) + ' / ' + list.length;
       box.classList.toggle('lb-single', list.length < 2);
     };
+    const isOpen = () => box.classList.contains('lb-open');
     const close = () => {
+      if (!isOpen()) return;
       box.classList.remove('lb-open');
       document.documentElement.style.overflow = '';
+      if (returnTo && returnTo.focus) returnTo.focus();
+      returnTo = null;
     };
-    this._onLbClick = (e) => {
-      const slot = e.target.closest && e.target.closest('#portfolio image-slot');
-      // empty slots and the design tool's editable slots keep their own click behaviour
-      if (!slot || !srcOf(slot) || slot.hasAttribute('data-editable')) return;
+    const open = (slot) => {
       const slots = [...slot.closest('article').querySelectorAll('image-slot')].filter(srcOf);
       list = slots.map(srcOf);
+      alts = slots.map((sl) => sl.getAttribute('alt') || '');
+      const n = this.CONTENT[this.state.lang].nav;
+      box.setAttribute('aria-label', n.lbDialog);
+      btnClose.setAttribute('aria-label', n.lbClose);
+      btnPrev.setAttribute('aria-label', n.lbPrev);
+      btnNext.setAttribute('aria-label', n.lbNext);
       show(slots.indexOf(slot));
+      returnTo = document.activeElement;
       box.classList.add('lb-open');
       document.documentElement.style.overflow = 'hidden';
+      btnClose.focus();
     };
+    const slotFrom = (e) => {
+      const slot = e.target.closest && e.target.closest('#portfolio image-slot');
+      // empty slots and the design tool's editable slots keep their own click behaviour
+      if (!slot || !srcOf(slot) || slot.hasAttribute('data-editable')) return null;
+      return slot;
+    };
+    this._onLbClick = (e) => { const slot = slotFrom(e); if (slot) open(slot); };
     root.addEventListener('click', this._onLbClick);
+    // screenshots are focusable buttons: Enter / Space open the lightbox (WCAG 2.1.1)
+    root.addEventListener('keydown', (e) => {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      const slot = slotFrom(e); if (!slot) return;
+      e.preventDefault(); open(slot);
+    });
     box.addEventListener('click', (e) => {
       if (e.target.closest('.lb-prev')) show(idx - 1);
       else if (e.target.closest('.lb-next')) show(idx + 1);
       else if (e.target !== img) close();
     });
     this._onLbKey = (e) => {
-      if (!box.classList.contains('lb-open')) return;
+      if (!isOpen()) return;
       if (e.key === 'Escape') close();
       else if (e.key === 'ArrowLeft') show(idx - 1);
       else if (e.key === 'ArrowRight') show(idx + 1);
+      else if (e.key === 'Tab') {
+        // keep focus inside the dialog
+        const f = [btnClose, btnPrev, btnNext].filter((b) => b.offsetParent !== null);
+        const i = f.indexOf(document.activeElement);
+        e.preventDefault();
+        f[(i + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus();
+      }
     };
     document.addEventListener('keydown', this._onLbKey);
     this._lb = box;
@@ -1179,7 +1285,7 @@ class Component extends DCLogic {
     this._onResize = resize;
     window.addEventListener('resize', resize);
     const draw = (time) => {
-      if (time - last >= interval) {
+      if (this.state.motion && time - last >= interval) {
         last = time;
         expireWords(time);
         if (active.length < maxWords && Math.random() < wordChance) spawnWord(time);
@@ -1259,6 +1365,7 @@ class Component extends DCLogic {
 
   setupReveal() {
     const root = this.rootRef.current; if (!root) return;
+    if (!this.state.motion) return;
     const els = root.querySelectorAll('[data-reveal]');
     els.forEach((el, i) => {
       el.style.opacity = '0';
@@ -1283,6 +1390,7 @@ class Component extends DCLogic {
     const layers = hero.querySelectorAll('[data-parallax]');
     layers.forEach((l) => { l.style.transition = 'transform .25s ease-out'; });
     hero.addEventListener('mousemove', (e) => {
+      if (!this.state.motion) return;
       const cx = window.innerWidth / 2, cy = window.innerHeight / 2;
       const ox = (e.clientX - cx) / cx, oy = (e.clientY - cy) / cy;
       layers.forEach((l) => {
@@ -1308,13 +1416,17 @@ class Component extends DCLogic {
           nav && nav.classList.remove('menu-open');
           this.setState({ menuOpen: false });
         }
-        if (id === 'top') { window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
+        const behavior = this.state.motion ? 'smooth' : 'auto';
+        if (id === 'top') { window.scrollTo({ top: 0, behavior }); return; }
         const target = document.getElementById(id);
         if (!target) return;
         const navH = nav ? nav.getBoundingClientRect().height : 65;
         const paddingTop = parseInt(window.getComputedStyle(target).paddingTop) || 0;
         const top = target.getBoundingClientRect().top + window.scrollY - navH + paddingTop - 16;
-        window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+        window.scrollTo({ top: Math.max(0, top), behavior });
+        // keyboard and screen reader users continue from the target section (WCAG 2.4.3)
+        if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
+        target.focus({ preventScroll: true });
       });
     });
   }
@@ -1344,9 +1456,14 @@ class Component extends DCLogic {
   }
 
   startTyping() {
+    clearTimeout(this._typeTimer);
     this.roleI = 0; this.charI = 0; this.deleting = false;
+    if (!this.state.motion) {
+      if (this.roleRef.current) this.roleRef.current.textContent = this.CONTENT[this.state.lang].hero.roles[0];
+      return;
+    }
     const tick = () => {
-      const el = this.roleRef.current; if (!el) return;
+      const el = this.roleRef.current; if (!el || !this.state.motion) return;
       const roles = this.CONTENT[this.state.lang].hero.roles;
       const word = roles[this.roleI % roles.length];
       if (!this.deleting) {

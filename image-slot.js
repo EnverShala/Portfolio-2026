@@ -205,6 +205,8 @@
     ':host([data-over]) .ring{border-color:#c96442}' +
     ':host([data-filled]) .ring{display:none}' +
     ':host(:not([data-editable])) .ring{display:none}' +
+    // edit controls only exist for the design tool; otherwise they would be invisible tab stops
+    ':host(:not([data-editable])) .ctl{display:none}' +
     // Controls sit BELOW the mask (top:100%), absolutely positioned so the
     // author-declared slot height is unaffected. The gap is padding, not a
     // top offset, so the hover target stays contiguous with the frame.
@@ -228,7 +230,7 @@
 
   class ImageSlot extends HTMLElement {
     static get observedAttributes() {
-      return ['shape', 'radius', 'mask', 'fit', 'position', 'placeholder', 'src', 'id'];
+      return ['shape', 'radius', 'mask', 'fit', 'position', 'placeholder', 'src', 'id', 'alt'];
     }
 
     constructor() {
@@ -246,7 +248,7 @@
         '  <div class="ring" part="ring"></div>' +
         '</div>' +
         '<div class="spill">' +
-        '  <img class="ghost" alt="" draggable="false">' +
+        '  <img class="ghost" alt="" aria-hidden="true" draggable="false">' +
         '  <div class="handle" data-c="nw"></div><div class="handle" data-c="ne"></div>' +
         '  <div class="handle" data-c="sw"></div><div class="handle" data-c="se"></div>' +
         '</div>' +
@@ -617,6 +619,8 @@
         };
       }
       this._cap.textContent = this.getAttribute('placeholder') || 'Drop an image';
+      // accessible description of the picture; empty = decorative
+      this._img.alt = this.getAttribute('alt') || '';
       // Toggle via style.display — the [hidden] attribute alone loses to
       // the display:flex / display:block rules in the stylesheet above.
       if (url) {
