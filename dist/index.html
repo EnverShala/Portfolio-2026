@@ -607,11 +607,7 @@
       <div class="proj-gallery" style="display: flex; flex-direction: column; gap: 12px;">
         <div data-hover class="hv-ring" style="border: 1px solid var(--border); border-radius: 16px; overflow: hidden; background: var(--surface2); transition: border-color .3s, transform .3s; box-shadow: 0 20px 50px rgba(0,0,0,0.35);" style-hover="transform: translateY(-5px);">
           <a href="{{ t.portfolio.p4Live }}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true" style="display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 16px; border-bottom: 1px solid var(--border); font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.04em; color: var(--muted); text-decoration: none;"><span>ms-bauconsult.de</span><span style="display: inline-flex; align-items: center; gap: 6px; padding: 2px 9px; border: 1px solid rgba(52,211,153,0.45); border-radius: 999px; color: var(--green); font-size: 11px; font-weight: 600; letter-spacing: 0.08em;"><span class="live-dot" style="width: 7px; height: 7px; border-radius: 50%; background: var(--green);"></span>LIVE</span></a>
-          <div style="aspect-ratio: 16/10; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 24px; text-align: center; background: radial-gradient(circle at 50% 40%, rgba(52,211,153,0.10), transparent 65%);">
-            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color: var(--green);"><rect x="2.5" y="4" width="19" height="14" rx="2"/><path d="M2.5 8h19"/><circle cx="5.5" cy="6" r=".6" fill="currentColor"/><circle cx="7.6" cy="6" r=".6" fill="currentColor"/><path d="M8 21h8M12 18v3"/></svg>
-            <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 1.15rem; color: var(--text);">{{ t.portfolio.shotSoon }}</span>
-            <span style="max-width: 300px; font-size: 14px; line-height: 1.6; color: var(--muted);">{{ t.portfolio.shotSoonHint }}</span>
-          </div>
+          <div style="aspect-ratio: 16/10;"><image-slot id="proj4-img1" src="assets/ms-bauconsult-hero.webp" alt="{{ t.alt.p4i1 }}" aria-label="{{ t.alt.p4i1 }}" role="button" tabindex="0" aria-haspopup="dialog" shape="rect" fit="cover" placeholder="Hauptscreenshot" style="display: block; width: 100%; height: 100%;"></image-slot></div>
         </div>
       </div>
     </article>
@@ -789,7 +785,7 @@ class Component extends DCLogic {
         p3Title: 'Praxis-Website', p3Tag: 'Website für eine Kinderarztpraxis – mit eigener Online-Terminbuchung.',
         p3D: "Für eine Kinder- und Jugendarztpraxis habe ich eine schnelle, barrierefreie Website mit eigener Online-Terminbuchung konzipiert, gestaltet und entwickelt. Eltern fragen über einen Kalender einen Wunschtermin an, der Wochenenden, Praxisurlaube und vergangene Zeiten automatisch sperrt. Die Praxis bestätigt oder lehnt per Ein-Klick-Link ab – die Links sind mit HMAC-SHA256 signiert und nicht fälschbar. Eltern und Praxis werden automatisch per E-Mail informiert. Alle Inhalte, Sprechzeiten, Praxisurlaube und Terminanfragen pflegt die Praxis selbst im eingebetteten Sanity Studio. Ergebnis: Lighthouse 100 in allen vier Kategorien (Desktop), 0 WCAG-Verstöße laut axe-core und dank selbst gehosteter Schriften und Karte keine Cookies, kein Tracking und kein Cookie-Banner (DSGVO) – Besucher landen ohne Umweg direkt auf der Seite.",
         p4Title: 'MS Bauconsult', p4Tag: 'Website für ein Ingenieurbüro für Bau- & Energieberatung – live testbar.',
-        p4Live: 'https://www.ms-bauconsult.de/', newTab: '(öffnet in neuem Tab)', shotSoon: 'Screenshot folgt', shotSoonHint: 'Die Website ist bereits online – teste sie direkt live.',
+        p4Live: 'https://www.ms-bauconsult.de/', newTab: '(öffnet in neuem Tab)',
         p4D: "Für ein Ingenieurbüro für Bau- und Energieberatung in Fellbach habe ich die alte WordPress/Elementor-Seite mit vielen Plugins durch eine One-Page-Website ohne Framework und ohne Laufzeit-Bibliotheken ersetzt. Der Wärmepumpen-Check von heizreport.de ist per API eingebunden und farblich angepasst; sein Skript lädt erst nach Einwilligung per Klick, bis dahin geht keine einzige externe Anfrage raus. Das Kontaktformular läuft über ein eigenes PHP-Backend mit Honeypot, Rate-Limiting, Origin-Prüfung und serverseitiger Validierung – ohne CAPTCHA und ohne Datenbank. Keine Cookies, kein Tracking, alle Schriften und Assets auf dem eigenen Server: DSGVO-konform ganz ohne Cookie-Banner. Die Seite erfüllt WCAG 2.2 AA / BITV 2.0 mit Tastaturbedienung, sichtbarem Fokus, geprüften Kontrasten und Rücksicht auf reduzierte Bewegung; Impressum und Datenschutz öffnen sich als native Dialoge mit eigenen Deep-Links. Gehärtet ist sie mit strikter Content-Security-Policy ohne Inline-JavaScript, HSTS und weiteren Sicherheits-Headern. Ergebnis: Lighthouse mobil 99–100 in Performance und 100 in allen anderen Kategorien, LCP ≈ 1,4 s, nur 9 Requests und rund 124 KB beim ersten Laden. Eine eigene Playwright-Prüfsuite sichert Layout von 320 px bis Desktop, Netzwerkanfragen, Sicherheits-Header, Größen-Budgets und Lighthouse automatisiert ab."
       },
       certs: {
@@ -825,7 +821,8 @@ class Component extends DCLogic {
         p3i2: 'Mobile Ansicht der Praxis-Website',
         p3i3: 'Terminformular mit Kalender, in dem Wochenenden und vergangene Tage gesperrt sind',
         p3i4: 'Sanity Studio: Liste der Terminanfragen mit Status',
-        p3i5: 'Sanity Studio: Detailansicht einer Terminanfrage'
+        p3i5: 'Sanity Studio: Detailansicht einer Terminanfrage',
+        p4i1: 'Startseite von MS Bauconsult: „Beratung mit Weitblick. Sicherheit in Bau & Energie.“ mit Übersicht des Leistungsspektrums'
       }
     },
     en: {
@@ -866,7 +863,7 @@ class Component extends DCLogic {
         p3Title: 'Practice Website', p3Tag: 'Website for a paediatric practice – with custom online booking.',
         p3D: "For a paediatric practice, I designed and developed a fast, accessible website with a custom online appointment booking system. Parents request a preferred appointment via a calendar that automatically blocks weekends, practice holidays and past times. The practice confirms or declines with a one-click link – the links are signed with HMAC-SHA256 and cannot be forged. Parents and practice are notified by email automatically. The practice maintains all content, opening hours, holidays and appointment requests itself in the embedded Sanity Studio. The result: Lighthouse 100 in all four categories (desktop), 0 WCAG violations according to axe-core and, thanks to self-hosted fonts and map, no cookies, no tracking and no cookie banner (GDPR) – visitors land straight on the page without an extra click.",
         p4Title: 'MS Bauconsult', p4Tag: 'Website for an engineering firm for construction & energy consulting – live to try.',
-        p4Live: 'https://www.ms-bauconsult.de/', newTab: '(opens in a new tab)', shotSoon: 'Screenshot coming soon', shotSoonHint: 'The website is already online – try it live right now.',
+        p4Live: 'https://www.ms-bauconsult.de/', newTab: '(opens in a new tab)',
         p4D: "For an engineering firm for construction and energy consulting in Fellbach, I replaced the old WordPress/Elementor site and its many plugins with a one-page website without a framework or runtime libraries. The heat pump check by heizreport.de is integrated via API and matched to the design; its script only loads after the visitor consents with a click, and until then not a single external request is made. The contact form runs on a custom PHP backend with honeypot, rate limiting, origin check and server-side validation – no CAPTCHA, no database. No cookies, no tracking, all fonts and assets on the firm's own server: GDPR-compliant without any cookie banner. The site meets WCAG 2.2 AA / BITV 2.0 with keyboard operation, visible focus, verified contrasts and respect for reduced motion; legal notice and privacy policy open as native dialogs with their own deep links. It is hardened with a strict Content Security Policy without inline JavaScript, HSTS and further security headers. Result: Lighthouse mobile 99–100 for performance and 100 in every other category, LCP ≈ 1.4 s, only 9 requests and about 124 KB on first load. A custom Playwright test suite automatically checks layout from 320 px to desktop, network requests, security headers, size budgets and Lighthouse."
       },
       certs: {
@@ -902,7 +899,8 @@ class Component extends DCLogic {
         p3i2: 'Mobile view of the practice website',
         p3i3: 'Appointment form with a calendar in which weekends and past days are blocked',
         p3i4: 'Sanity Studio: list of appointment requests with status',
-        p3i5: 'Sanity Studio: detail view of an appointment request'
+        p3i5: 'Sanity Studio: detail view of an appointment request',
+        p4i1: 'MS Bauconsult home page: “Beratung mit Weitblick. Sicherheit in Bau & Energie.” with an overview of the services'
       }
     }
   };
