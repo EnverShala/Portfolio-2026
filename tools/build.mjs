@@ -61,7 +61,7 @@ function projectTags(n) {
 const esc = (s) => String(s)
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
-const projects = [1, 2, 3, 4, 5].map((n) => ({
+const projects = [4, 1, 5, 2, 3].map((n) => ({
   live: t.portfolio[`p${n}Live`] || null,
   title: t.portfolio[`p${n}Title`],
   tag: t.portfolio[`p${n}Tag`],

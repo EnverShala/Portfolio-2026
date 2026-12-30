@@ -121,12 +121,26 @@
 </section>
 <section id="s-portfolio">
 <h2>Portfolio</h2>
-<p>Eine Auswahl an Software, die ich beruflich für Kunden entwickelt habe.</p>
+<p>Eine Auswahl an Projekten – für Kunden und aus eigener Entwicklung, zwei davon live testbar.</p>
+<article>
+<h3>Join</h3>
+<p><strong>Kanban-Board für Teams – von Grund auf neu gebaut, barrierefrei und ohne Framework.</strong></p>
+<p>Technologien: HTML5 · CSS · Vanilla JavaScript · IndexedDB · Node.js · Hono · PostgreSQL · Docker · Playwright · axe-core · GitHub Actions · Claude Code</p>
+<p>Join ist ein Kanban-Board, auf dem Teams Aufgaben anlegen, priorisieren, Kontakten zuweisen und per Drag-and-Drop durch die Spalten schieben. Die erste Version habe ich während meiner Weiterbildung zum Softwareentwickler komplett von Hand programmiert. In wenigen Tagen habe ich sie anschließend KI-gestützt mit Claude Code von Grund auf neu aufgebaut – mit einem agentischen, spezifikationsgetriebenen Workflow, in dem jede Phase geplant, umgesetzt, per Code-Review geprüft und gegen ihre Ziele verifiziert wurde. Funktionen und Inhalte sind geblieben, Design und Logo sind neu, dazu kommen moderne Kanban-Features: eigene Spalten mit WIP-Limit, Labels, Volltextsuche, kombinierbare Filter, Archiv, Rückgängig und eine Command Palette (Strg/Cmd+K). Das Frontend kommt ohne Framework und ohne eine einzige Laufzeit-Bibliothek aus: natives CSS mit OKLCH-Farben, Container Queries und Hell/Dunkel-Modus, Vanilla-JavaScript-Module und IndexedDB im Gastmodus. Barrierefreiheit war von Anfang an Pflicht: WCAG 2.2 AA / BITV 2.0 mit vollständiger Tastaturbedienung, einer Alternative zu Drag-and-Drop per Tastatur und Menü, Screenreader-Ansagen und geprüften Kontrasten, 0 Verstöße laut axe-core. Für Teams gibt es ein eigenes Backend mit Node.js, Hono und PostgreSQL: sichere Sitzungen, ein gemeinsames Board mit Konfliktbehandlung bei gleichzeitigen Änderungen, Hintergrund-Abgleich sowie Export, Import und Kontolöschung. Gehärtet ist alles mit strikter Content-Security-Policy ohne Inline-Skripte, HSTS und weiteren Sicherheits-Headern. Im Gastmodus gibt es keine Cookies, kein Tracking und keine Drittanbieter, alle Daten bleiben im Browser – DSGVO-konform ohne Cookie-Banner. Ergebnis: über 2.200 automatisierte Tests (Unit, Server, End-to-End in mehreren Browsern), Interaktionen deutlich unter 200 ms INP und rund 1 MB für die gesamte Anwendung, auf Deutsch und Englisch. Eine CI/CD-Pipeline mit GitHub Actions testet jeden Push und stellt ihn danach automatisch online.</p>
+<p><a href="https://join.enver-shala.de/">Live-Test: join.enver-shala.de</a></p>
+</article>
 <article>
 <h3>Vizpatch</h3>
 <p><strong>KI-E-Mail-Assistent – in Outlook und per App.</strong></p>
 <p>Technologien: Python · FastAPI · Anthropic SDK · Claude API · OpenAI / Gemini · LLM Tool Calling · MCP · IMAP/SMTP · SQLite · HTMX · C#/.NET · Docker Compose · pytest</p>
 <p>Vizpatch ist ein KI-E-Mail-Assistent, der eingehende Mails einordnet, sie in Ordner sortieren kann und für Anfragen fertige Antwortentwürfe ablegt. Die Entwürfe stützen sich auf hinterlegtes Fachwissen und eigene Textvorlagen und treffen den Schreibstil des Nutzers. Über einen Chat direkt in Outlook steuert man das gesamte Postfach in natürlicher Sprache: Vizpatch sucht Mails, fasst sie zusammen, löscht, sendet und leitet sie weiter, hilft beim Schreiben, erstellt Entwürfe mit Anhängen, verwaltet Ordner, kann Newsletter abbestellen und wertet Anhänge oder Scans aus. Dahinter stehen 42 Werkzeuge, die das Sprachmodell per Tool Calling aufruft; als Modell sind Claude, GPT oder Gemini wählbar. Neben dem Outlook-Add-in lässt sich Vizpatch auch per Smartphone-App steuern – über einen eigenen MCP-Server, der direkt ans Backend angebunden ist und ganz ohne Outlook auskommt. Vizpatch läuft per Docker Compose auf dem Server des Kunden. Bevor Daten an das LLM gehen, werden sensible Angaben wie E-Mail-Adressen, Telefonnummern, IBANs und Kreditkartennummern pseudonymisiert (Art. 32 DSGVO). Mails gehen erst nach Freigabe raus, beinahe jede Aktion lässt sich rückgängig machen, und über 2.300 automatisierte Tests sichern das Verhalten ab.</p>
+</article>
+<article>
+<h3>MS Bauconsult</h3>
+<p><strong>Website für ein Ingenieurbüro für Bau- &amp; Energieberatung – live testbar.</strong></p>
+<p>Technologien: HTML5 · Tailwind CSS · Vanilla JavaScript · PHP · Apache/.htaccess · Playwright · Lighthouse CI</p>
+<p>Für ein Ingenieurbüro für Bau- und Energieberatung in Fellbach habe ich die alte WordPress/Elementor-Seite mit vielen Plugins durch eine One-Page-Website ohne Framework und ohne Laufzeit-Bibliotheken ersetzt. Der Wärmepumpen-Check von heizreport.de ist per API eingebunden und farblich angepasst; sein Skript lädt erst nach Einwilligung per Klick, bis dahin geht keine einzige externe Anfrage raus. Das Kontaktformular läuft über ein eigenes PHP-Backend mit Honeypot, Rate-Limiting, Origin-Prüfung und serverseitiger Validierung – ohne CAPTCHA und ohne Datenbank. Keine Cookies, kein Tracking, alle Schriften und Assets auf dem eigenen Server: DSGVO-konform ganz ohne Cookie-Banner. Die Seite erfüllt WCAG 2.2 AA / BITV 2.0 mit Tastaturbedienung, sichtbarem Fokus, geprüften Kontrasten und Rücksicht auf reduzierte Bewegung; Impressum und Datenschutz öffnen sich als native Dialoge mit eigenen Deep-Links. Gehärtet ist sie mit strikter Content-Security-Policy ohne Inline-JavaScript, HSTS und weiteren Sicherheits-Headern. Ergebnis: Lighthouse mobil 99–100 in Performance und 100 in allen anderen Kategorien, LCP ≈ 1,4 s, nur 9 Requests und rund 124 KB beim ersten Laden. Eine eigene Playwright-Prüfsuite sichert Layout von 320 px bis Desktop, Netzwerkanfragen, Sicherheits-Header, Größen-Budgets und Lighthouse automatisiert ab.</p>
+<p><a href="https://www.ms-bauconsult.de/">Live-Test: ms-bauconsult.de</a></p>
 </article>
 <article>
 <h3>Vizlock</h3>
@@ -139,20 +153,6 @@
 <p><strong>Website für eine Kinderarztpraxis – mit eigener Online-Terminbuchung.</strong></p>
 <p>Technologien: Next.js 15 · React 19 · TypeScript · Tailwind CSS · Sanity CMS · Playwright · Lighthouse</p>
 <p>Für eine Kinder- und Jugendarztpraxis habe ich eine schnelle, barrierefreie Website mit eigener Online-Terminbuchung konzipiert, gestaltet und entwickelt. Eltern fragen über einen Kalender einen Wunschtermin an, der Wochenenden, Praxisurlaube und vergangene Zeiten automatisch sperrt. Die Praxis bestätigt oder lehnt per Ein-Klick-Link ab – die Links sind mit HMAC-SHA256 signiert und nicht fälschbar. Eltern und Praxis werden automatisch per E-Mail informiert. Alle Inhalte, Sprechzeiten, Praxisurlaube und Terminanfragen pflegt die Praxis selbst im eingebetteten Sanity Studio. Ergebnis: Lighthouse 100 in allen vier Kategorien (Desktop), 0 WCAG-Verstöße laut axe-core und dank selbst gehosteter Schriften und Karte keine Cookies, kein Tracking und kein Cookie-Banner (DSGVO) – Besucher landen ohne Umweg direkt auf der Seite.</p>
-</article>
-<article>
-<h3>Join</h3>
-<p><strong>Kanban-Board für Teams – von Grund auf neu gebaut, barrierefrei und ohne Framework.</strong></p>
-<p>Technologien: HTML5 · CSS · Vanilla JavaScript · IndexedDB · Node.js · Hono · PostgreSQL · Docker · Playwright · axe-core · GitHub Actions · Claude Code</p>
-<p>Join ist ein Kanban-Board, auf dem Teams Aufgaben anlegen, priorisieren, Kontakten zuweisen und per Drag-and-Drop durch die Spalten schieben. Die erste Version habe ich während meiner Weiterbildung zum Softwareentwickler komplett von Hand programmiert. In wenigen Tagen habe ich sie anschließend KI-gestützt mit Claude Code von Grund auf neu aufgebaut – mit einem agentischen, spezifikationsgetriebenen Workflow, in dem jede Phase geplant, umgesetzt, per Code-Review geprüft und gegen ihre Ziele verifiziert wurde. Funktionen und Inhalte sind geblieben, Design und Logo sind neu, dazu kommen moderne Kanban-Features: eigene Spalten mit WIP-Limit, Labels, Volltextsuche, kombinierbare Filter, Archiv, Rückgängig und eine Command Palette (Strg/Cmd+K). Das Frontend kommt ohne Framework und ohne eine einzige Laufzeit-Bibliothek aus: natives CSS mit OKLCH-Farben, Container Queries und Hell/Dunkel-Modus, Vanilla-JavaScript-Module und IndexedDB im Gastmodus. Barrierefreiheit war von Anfang an Pflicht: WCAG 2.2 AA / BITV 2.0 mit vollständiger Tastaturbedienung, einer Alternative zu Drag-and-Drop per Tastatur und Menü, Screenreader-Ansagen und geprüften Kontrasten, 0 Verstöße laut axe-core. Für Teams gibt es ein eigenes Backend mit Node.js, Hono und PostgreSQL: sichere Sitzungen, ein gemeinsames Board mit Konfliktbehandlung bei gleichzeitigen Änderungen, Hintergrund-Abgleich sowie Export, Import und Kontolöschung. Gehärtet ist alles mit strikter Content-Security-Policy ohne Inline-Skripte, HSTS und weiteren Sicherheits-Headern. Im Gastmodus gibt es keine Cookies, kein Tracking und keine Drittanbieter, alle Daten bleiben im Browser – DSGVO-konform ohne Cookie-Banner. Ergebnis: über 2.200 automatisierte Tests (Unit, Server, End-to-End in mehreren Browsern), Interaktionen deutlich unter 200 ms INP und rund 1 MB für die gesamte Anwendung, auf Deutsch und Englisch. Eine CI/CD-Pipeline mit GitHub Actions testet jeden Push und stellt ihn danach automatisch online.</p>
-<p><a href="https://join.enver-shala.de/">Live-Test: join.enver-shala.de</a></p>
-</article>
-<article>
-<h3>MS Bauconsult</h3>
-<p><strong>Website für ein Ingenieurbüro für Bau- &amp; Energieberatung – live testbar.</strong></p>
-<p>Technologien: HTML5 · Tailwind CSS · Vanilla JavaScript · PHP · Apache/.htaccess · Playwright · Lighthouse CI</p>
-<p>Für ein Ingenieurbüro für Bau- und Energieberatung in Fellbach habe ich die alte WordPress/Elementor-Seite mit vielen Plugins durch eine One-Page-Website ohne Framework und ohne Laufzeit-Bibliotheken ersetzt. Der Wärmepumpen-Check von heizreport.de ist per API eingebunden und farblich angepasst; sein Skript lädt erst nach Einwilligung per Klick, bis dahin geht keine einzige externe Anfrage raus. Das Kontaktformular läuft über ein eigenes PHP-Backend mit Honeypot, Rate-Limiting, Origin-Prüfung und serverseitiger Validierung – ohne CAPTCHA und ohne Datenbank. Keine Cookies, kein Tracking, alle Schriften und Assets auf dem eigenen Server: DSGVO-konform ganz ohne Cookie-Banner. Die Seite erfüllt WCAG 2.2 AA / BITV 2.0 mit Tastaturbedienung, sichtbarem Fokus, geprüften Kontrasten und Rücksicht auf reduzierte Bewegung; Impressum und Datenschutz öffnen sich als native Dialoge mit eigenen Deep-Links. Gehärtet ist sie mit strikter Content-Security-Policy ohne Inline-JavaScript, HSTS und weiteren Sicherheits-Headern. Ergebnis: Lighthouse mobil 99–100 in Performance und 100 in allen anderen Kategorien, LCP ≈ 1,4 s, nur 9 Requests und rund 124 KB beim ersten Laden. Eine eigene Playwright-Prüfsuite sichert Layout von 320 px bis Desktop, Netzwerkanfragen, Sicherheits-Header, Größen-Budgets und Lighthouse automatisiert ab.</p>
-<p><a href="https://www.ms-bauconsult.de/">Live-Test: ms-bauconsult.de</a></p>
 </article>
 </section>
 <section id="s-certificates">
@@ -521,8 +521,26 @@
       <span style="flex: 1; max-width: 120px; height: 1px; background: linear-gradient(90deg, var(--purple), transparent);"></span>
     </div>
     <p data-reveal style="margin: 0 auto; max-width: 560px; font-size: 1.02rem; line-height: 1.7; color: var(--muted); text-align: center;">{{ t.portfolio.intro }}</p>
-    <!-- PROJECT 1: VIZPATCH -->
+    <!-- PROJECT 4: JOIN (live) -->
     <article data-reveal class="proj" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: clamp(30px, 5vw, 60px); align-items: center; margin-top: clamp(60px, 9vw, 100px);">
+      <div class="proj-text">
+        <h3 style="margin: 0 0 8px; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(1.7rem, 4vw, 2.4rem); color: var(--text);">{{ t.portfolio.p4Title }}</h3>
+        <p style="margin: 0 0 18px; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: var(--green); letter-spacing: 0.02em;"><span style="white-space: nowrap;">HTML5 ·</span> <span style="white-space: nowrap;">CSS ·</span> <span style="white-space: nowrap;">Vanilla JavaScript ·</span> <span style="white-space: nowrap;">IndexedDB ·</span> <span style="white-space: nowrap;">Node.js ·</span> <span style="white-space: nowrap;">Hono ·</span> <span style="white-space: nowrap;">PostgreSQL ·</span> <span style="white-space: nowrap;">Docker ·</span> <span style="white-space: nowrap;">Playwright ·</span> <span style="white-space: nowrap;">axe-core ·</span> <span style="white-space: nowrap;">GitHub Actions ·</span> <span style="white-space: nowrap;">Claude Code</span></p>
+        <div style="margin: 0 0 22px;">
+          <a href="{{ t.portfolio.p4Live }}" target="_blank" rel="noopener" data-hover style="display: inline-flex; align-items: center; gap: 10px; padding: 13px 24px; background: var(--green); color: #08230a; text-decoration: none; border-radius: 12px; font-weight: 700; font-size: 15px; transition: transform .2s, box-shadow .2s, filter .2s; box-shadow: 0 10px 30px rgba(52,211,153,0.25);" style-hover="transform: scale(1.04) translateY(-2px); box-shadow: 0 14px 40px rgba(52,211,153,0.4); filter: brightness(1.12);"><span class="live-dot" aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: #08230a;"></span><span>{{ t.portfolio.live }} – <span style="white-space: nowrap;">join.enver-shala.de</span></span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4 10 14"/><path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;">{{ t.portfolio.newTab }}</span></a>
+        </div>
+        <p style="margin: 0; max-width: 460px; font-size: 1rem; line-height: 1.7; color: var(--muted);">{{ t.portfolio.p4D }}</p>
+      </div>
+      <div class="proj-gallery" style="display: flex; flex-direction: column; gap: 12px;">
+        <div data-hover class="hv-ring" style="border: 1px solid var(--border); border-radius: 16px; overflow: hidden; background: var(--surface2); transition: border-color .3s, transform .3s; box-shadow: 0 20px 50px rgba(0,0,0,0.35);" style-hover="transform: translateY(-5px);">
+          <a href="{{ t.portfolio.p4Live }}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true" style="display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 16px; border-bottom: 1px solid var(--border); font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.04em; color: var(--muted); text-decoration: none;"><span>join.enver-shala.de</span><span style="display: inline-flex; align-items: center; gap: 6px; padding: 2px 9px; border: 1px solid rgba(52,211,153,0.45); border-radius: 999px; color: var(--green); font-size: 11px; font-weight: 600; letter-spacing: 0.08em;"><span class="live-dot" style="width: 7px; height: 7px; border-radius: 50%; background: var(--green);"></span>LIVE</span></a>
+          <div style="aspect-ratio: 16/10;"><image-slot id="proj4-img1" src="assets/join-board.webp" alt="{{ t.alt.p4i1 }}" aria-label="{{ t.alt.p4i1 }}" role="button" tabindex="0" aria-haspopup="dialog" shape="rect" fit="cover" placeholder="Hauptscreenshot" style="display: block; width: 100%; height: 100%;"></image-slot></div>
+        </div>
+      </div>
+    </article>
+
+    <!-- PROJECT 1: VIZPATCH -->
+    <article data-reveal class="proj proj-rev" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: clamp(30px, 5vw, 60px); align-items: center; margin-top: clamp(60px, 9vw, 100px);">
       <div class="proj-text">
         <h3 style="margin: 0 0 8px; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(1.7rem, 4vw, 2.4rem); color: var(--text);">{{ t.portfolio.p1Title }}</h3>
         <p style="margin: 0 0 18px; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: var(--green); letter-spacing: 0.02em;"><span style="white-space: nowrap;">Python ·</span> <span style="white-space: nowrap;">FastAPI ·</span> <span style="white-space: nowrap;">Anthropic SDK ·</span> <span style="white-space: nowrap;">Claude API ·</span> <span style="white-space: nowrap;">OpenAI / Gemini ·</span> <span style="white-space: nowrap;">LLM Tool Calling ·</span> <span style="white-space: nowrap;">MCP ·</span> <span style="white-space: nowrap;">IMAP/SMTP ·</span> <span style="white-space: nowrap;">SQLite ·</span> <span style="white-space: nowrap;">HTMX ·</span> <span style="white-space: nowrap;">C#/.NET ·</span> <span style="white-space: nowrap;">Docker Compose ·</span> <span style="white-space: nowrap;">pytest</span></p>
@@ -543,6 +561,24 @@
           <div data-hover class="hv-ring" style="border: 1px solid var(--border); border-radius: 10px; overflow: hidden; background: var(--surface2); transition: border-color .3s, transform .3s;" style-hover="transform: translateY(-3px);">
             <div style="aspect-ratio: 403/805;"><image-slot id="proj1-img4" src="assets/vizpatch-chat-3.webp" alt="{{ t.alt.p1i4 }}" aria-label="{{ t.alt.p1i4 }}" role="button" tabindex="0" aria-haspopup="dialog" shape="rect" fit="cover" placeholder="Screenshot 4" style="display: block; width: 100%; height: 100%;"></image-slot></div>
           </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- PROJECT 5: MS BAUCONSULT (live) -->
+    <article data-reveal class="proj" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: clamp(30px, 5vw, 60px); align-items: center; margin-top: clamp(60px, 9vw, 100px);">
+      <div class="proj-text">
+        <h3 style="margin: 0 0 8px; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(1.7rem, 4vw, 2.4rem); color: var(--text);">{{ t.portfolio.p5Title }}</h3>
+        <p style="margin: 0 0 18px; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: var(--green); letter-spacing: 0.02em;"><span style="white-space: nowrap;">HTML5 ·</span> <span style="white-space: nowrap;">Tailwind CSS ·</span> <span style="white-space: nowrap;">Vanilla JavaScript ·</span> <span style="white-space: nowrap;">PHP ·</span> <span style="white-space: nowrap;">Apache/.htaccess ·</span> <span style="white-space: nowrap;">Playwright ·</span> <span style="white-space: nowrap;">Lighthouse CI</span></p>
+        <div style="margin: 0 0 22px;">
+          <a href="{{ t.portfolio.p5Live }}" target="_blank" rel="noopener" data-hover style="display: inline-flex; align-items: center; gap: 10px; padding: 13px 24px; background: var(--green); color: #08230a; text-decoration: none; border-radius: 12px; font-weight: 700; font-size: 15px; transition: transform .2s, box-shadow .2s, filter .2s; box-shadow: 0 10px 30px rgba(52,211,153,0.25);" style-hover="transform: scale(1.04) translateY(-2px); box-shadow: 0 14px 40px rgba(52,211,153,0.4); filter: brightness(1.12);"><span class="live-dot" aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: #08230a;"></span><span>{{ t.portfolio.live }} – ms-bauconsult.de</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4 10 14"/><path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;">{{ t.portfolio.newTab }}</span></a>
+        </div>
+        <p style="margin: 0; max-width: 460px; font-size: 1rem; line-height: 1.7; color: var(--muted);">{{ t.portfolio.p5D }}</p>
+      </div>
+      <div class="proj-gallery" style="display: flex; flex-direction: column; gap: 12px;">
+        <div data-hover class="hv-ring" style="border: 1px solid var(--border); border-radius: 16px; overflow: hidden; background: var(--surface2); transition: border-color .3s, transform .3s; box-shadow: 0 20px 50px rgba(0,0,0,0.35);" style-hover="transform: translateY(-5px);">
+          <a href="{{ t.portfolio.p5Live }}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true" style="display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 16px; border-bottom: 1px solid var(--border); font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.04em; color: var(--muted); text-decoration: none;"><span>ms-bauconsult.de</span><span style="display: inline-flex; align-items: center; gap: 6px; padding: 2px 9px; border: 1px solid rgba(52,211,153,0.45); border-radius: 999px; color: var(--green); font-size: 11px; font-weight: 600; letter-spacing: 0.08em;"><span class="live-dot" style="width: 7px; height: 7px; border-radius: 50%; background: var(--green);"></span>LIVE</span></a>
+          <div style="aspect-ratio: 16/10;"><image-slot id="proj5-img1" src="assets/ms-bauconsult-hero.webp" alt="{{ t.alt.p5i1 }}" aria-label="{{ t.alt.p5i1 }}" role="button" tabindex="0" aria-haspopup="dialog" shape="rect" fit="cover" placeholder="Hauptscreenshot" style="display: block; width: 100%; height: 100%;"></image-slot></div>
         </div>
       </div>
     </article>
@@ -602,42 +638,6 @@
           <div data-hover class="hv-ring" style="border: 1px solid var(--border); border-radius: 10px; overflow: hidden; background: var(--surface2); transition: border-color .3s, transform .3s;" style-hover="transform: translateY(-3px);">
             <div style="aspect-ratio: 16/10;"><image-slot id="proj3-img5" src="assets/praxis-cms-detail.webp" alt="{{ t.alt.p3i5 }}" aria-label="{{ t.alt.p3i5 }}" role="button" tabindex="0" aria-haspopup="dialog" shape="rect" fit="cover" placeholder="Screenshot 5" style="display: block; width: 100%; height: 100%;"></image-slot></div>
           </div>
-        </div>
-      </div>
-    </article>
-
-    <!-- PROJECT 4: JOIN (live) -->
-    <article data-reveal class="proj proj-rev" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: clamp(30px, 5vw, 60px); align-items: center; margin-top: clamp(60px, 9vw, 100px);">
-      <div class="proj-text">
-        <h3 style="margin: 0 0 8px; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(1.7rem, 4vw, 2.4rem); color: var(--text);">{{ t.portfolio.p4Title }}</h3>
-        <p style="margin: 0 0 18px; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: var(--green); letter-spacing: 0.02em;"><span style="white-space: nowrap;">HTML5 ·</span> <span style="white-space: nowrap;">CSS ·</span> <span style="white-space: nowrap;">Vanilla JavaScript ·</span> <span style="white-space: nowrap;">IndexedDB ·</span> <span style="white-space: nowrap;">Node.js ·</span> <span style="white-space: nowrap;">Hono ·</span> <span style="white-space: nowrap;">PostgreSQL ·</span> <span style="white-space: nowrap;">Docker ·</span> <span style="white-space: nowrap;">Playwright ·</span> <span style="white-space: nowrap;">axe-core ·</span> <span style="white-space: nowrap;">GitHub Actions ·</span> <span style="white-space: nowrap;">Claude Code</span></p>
-        <div style="margin: 0 0 22px;">
-          <a href="{{ t.portfolio.p4Live }}" target="_blank" rel="noopener" data-hover style="display: inline-flex; align-items: center; gap: 10px; padding: 13px 24px; background: var(--green); color: #08230a; text-decoration: none; border-radius: 12px; font-weight: 700; font-size: 15px; transition: transform .2s, box-shadow .2s, filter .2s; box-shadow: 0 10px 30px rgba(52,211,153,0.25);" style-hover="transform: scale(1.04) translateY(-2px); box-shadow: 0 14px 40px rgba(52,211,153,0.4); filter: brightness(1.12);"><span class="live-dot" aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: #08230a;"></span><span>{{ t.portfolio.live }} – <span style="white-space: nowrap;">join.enver-shala.de</span></span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4 10 14"/><path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;">{{ t.portfolio.newTab }}</span></a>
-        </div>
-        <p style="margin: 0; max-width: 460px; font-size: 1rem; line-height: 1.7; color: var(--muted);">{{ t.portfolio.p4D }}</p>
-      </div>
-      <div class="proj-gallery" style="display: flex; flex-direction: column; gap: 12px;">
-        <div data-hover class="hv-ring" style="border: 1px solid var(--border); border-radius: 16px; overflow: hidden; background: var(--surface2); transition: border-color .3s, transform .3s; box-shadow: 0 20px 50px rgba(0,0,0,0.35);" style-hover="transform: translateY(-5px);">
-          <a href="{{ t.portfolio.p4Live }}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true" style="display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 16px; border-bottom: 1px solid var(--border); font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.04em; color: var(--muted); text-decoration: none;"><span>join.enver-shala.de</span><span style="display: inline-flex; align-items: center; gap: 6px; padding: 2px 9px; border: 1px solid rgba(52,211,153,0.45); border-radius: 999px; color: var(--green); font-size: 11px; font-weight: 600; letter-spacing: 0.08em;"><span class="live-dot" style="width: 7px; height: 7px; border-radius: 50%; background: var(--green);"></span>LIVE</span></a>
-          <div style="aspect-ratio: 16/10;"><image-slot id="proj4-img1" src="assets/join-board.webp" alt="{{ t.alt.p4i1 }}" aria-label="{{ t.alt.p4i1 }}" role="button" tabindex="0" aria-haspopup="dialog" shape="rect" fit="cover" placeholder="Hauptscreenshot" style="display: block; width: 100%; height: 100%;"></image-slot></div>
-        </div>
-      </div>
-    </article>
-
-    <!-- PROJECT 5: MS BAUCONSULT (live) -->
-    <article data-reveal class="proj" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: clamp(30px, 5vw, 60px); align-items: center; margin-top: clamp(60px, 9vw, 100px);">
-      <div class="proj-text">
-        <h3 style="margin: 0 0 8px; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(1.7rem, 4vw, 2.4rem); color: var(--text);">{{ t.portfolio.p5Title }}</h3>
-        <p style="margin: 0 0 18px; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: var(--green); letter-spacing: 0.02em;"><span style="white-space: nowrap;">HTML5 ·</span> <span style="white-space: nowrap;">Tailwind CSS ·</span> <span style="white-space: nowrap;">Vanilla JavaScript ·</span> <span style="white-space: nowrap;">PHP ·</span> <span style="white-space: nowrap;">Apache/.htaccess ·</span> <span style="white-space: nowrap;">Playwright ·</span> <span style="white-space: nowrap;">Lighthouse CI</span></p>
-        <div style="margin: 0 0 22px;">
-          <a href="{{ t.portfolio.p5Live }}" target="_blank" rel="noopener" data-hover style="display: inline-flex; align-items: center; gap: 10px; padding: 13px 24px; background: var(--green); color: #08230a; text-decoration: none; border-radius: 12px; font-weight: 700; font-size: 15px; transition: transform .2s, box-shadow .2s, filter .2s; box-shadow: 0 10px 30px rgba(52,211,153,0.25);" style-hover="transform: scale(1.04) translateY(-2px); box-shadow: 0 14px 40px rgba(52,211,153,0.4); filter: brightness(1.12);"><span class="live-dot" aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: #08230a;"></span><span>{{ t.portfolio.live }} – ms-bauconsult.de</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4 10 14"/><path d="M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;">{{ t.portfolio.newTab }}</span></a>
-        </div>
-        <p style="margin: 0; max-width: 460px; font-size: 1rem; line-height: 1.7; color: var(--muted);">{{ t.portfolio.p5D }}</p>
-      </div>
-      <div class="proj-gallery" style="display: flex; flex-direction: column; gap: 12px;">
-        <div data-hover class="hv-ring" style="border: 1px solid var(--border); border-radius: 16px; overflow: hidden; background: var(--surface2); transition: border-color .3s, transform .3s; box-shadow: 0 20px 50px rgba(0,0,0,0.35);" style-hover="transform: translateY(-5px);">
-          <a href="{{ t.portfolio.p5Live }}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true" style="display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 16px; border-bottom: 1px solid var(--border); font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.04em; color: var(--muted); text-decoration: none;"><span>ms-bauconsult.de</span><span style="display: inline-flex; align-items: center; gap: 6px; padding: 2px 9px; border: 1px solid rgba(52,211,153,0.45); border-radius: 999px; color: var(--green); font-size: 11px; font-weight: 600; letter-spacing: 0.08em;"><span class="live-dot" style="width: 7px; height: 7px; border-radius: 50%; background: var(--green);"></span>LIVE</span></a>
-          <div style="aspect-ratio: 16/10;"><image-slot id="proj5-img1" src="assets/ms-bauconsult-hero.webp" alt="{{ t.alt.p5i1 }}" aria-label="{{ t.alt.p5i1 }}" role="button" tabindex="0" aria-haspopup="dialog" shape="rect" fit="cover" placeholder="Hauptscreenshot" style="display: block; width: 100%; height: 100%;"></image-slot></div>
         </div>
       </div>
     </article>
@@ -805,7 +805,7 @@ class Component extends DCLogic {
       },
       portfolio: {
         heading: 'Portfolio',
-        intro: 'Eine Auswahl an Software, die ich beruflich für Kunden entwickelt habe.',
+        intro: 'Eine Auswahl an Projekten – für Kunden und aus eigener Entwicklung, zwei davon live testbar.',
         live: 'Live-Test', code: 'Github',
         comingSoon: 'Kommt bald', wip: '— in Arbeit —',
         p1Title: 'Vizpatch', p1Tag: 'KI-E-Mail-Assistent – in Outlook und per App.',
@@ -886,7 +886,7 @@ class Component extends DCLogic {
       },
       portfolio: {
         heading: 'Portfolio',
-        intro: 'A selection of software I have developed professionally for clients.',
+        intro: 'A selection of projects – for clients and self-initiated, two of them live to try.',
         live: 'Live test', code: 'Github',
         comingSoon: 'Coming Soon', wip: '— work in progress —',
         p1Title: 'Vizpatch', p1Tag: 'AI email assistant – in Outlook and via app.',
