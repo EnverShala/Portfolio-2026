@@ -46,5 +46,6 @@ All items in `.planning/codebase/CONCERNS.md` are intentionally deferred. Addres
 | 261023-ukz | German as default language; inline SVG flag (UK/DE) next to target language in toggle buttons (2a28fa5) | 2026-10-23 | [261023-ukz-deutsch-als-standardsprache-im-portfolio](.planning/quick/261023-ukz-deutsch-als-standardsprache-im-portfolio/) |
 | 261101-vk0 | Add 3rd portfolio project: pediatric practice website with online booking, 5 WebP screenshots, DE/EN (5ea1547) | 2026-11-01 | [261101-vk0-add-3rd-portfolio-project-pediatric-prac](.planning/quick/261101-vk0-add-3rd-portfolio-project-pediatric-prac/) |
 | 261218-otc | Group skill tiles into 5 DE/EN categories, add Vue.js, drop AI/Continually learning, soften background (5a5e58b) | 2026-12-18 | [261218-otc-skill-kacheln-gruppieren-vue-js-erg-nzen](.planning/quick/261218-otc-skill-kacheln-gruppieren-vue-js-erg-nzen/) |
+| 261230-jn4 | Add Join as project 4 before MS Bauconsult (now 5), live link + board screenshot, DE/EN | 2026-12-30 | [261230-jn4-join-als-projekt-4-vor-ms-bauconsult](.planning/quick/261230-jn4-join-als-projekt-4-vor-ms-bauconsult/) |
 
-Last activity: 2026-12-18 - Completed quick task 261218-otc: grouped skill tiles
+Last activity: 2026-12-30 - Completed quick task 261230-jn4: Join added as project 4
