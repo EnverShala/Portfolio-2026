@@ -71,154 +71,22 @@
     <h1 style="margin: 0 0 8px; font-weight: 700; font-size: clamp(2.2rem, 5.5vw, 3.4rem); line-height: 1; letter-spacing: -0.02em; color: #e9efee;">{{ t.heading }}</h1>
     <p style="margin: 0 0 48px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #8a9794; letter-spacing: 0.04em;">{{ t.lastUpdated }}</p>
 
-    <!-- Intro -->
-    <div class="card">
-      <p>{{ t.intro1 }}</p>
-      <p>{{ t.intro2 }}</p>
-    </div>
 
-    <!-- S1: Interpretation und Definitionen -->
-    <div class="card">
-      <div class="section-label">01</div>
-      <h2>{{ t.s1.title }}</h2>
-      <h3>{{ t.s1.interpTitle }}</h3>
-      <p>{{ t.s1.interpText }}</p>
-      <h3>{{ t.s1.defsTitle }}</h3>
-      <p>{{ t.s1.defsIntro }}</p>
-      <sc-for list="{{ defs }}" as="def" hint-placeholder-count="12">
-        <div class="def-row">
-          <span class="def-term">{{ def.term }}</span>
-          <span class="def-body">{{ def.body }}</span>
-        </div>
-      </sc-for>
-    </div>
-
-    <!-- S2: Erhebung und Nutzung -->
-    <div class="card">
-      <div class="section-label">02</div>
-      <h2>{{ t.s2.title }}</h2>
-      <h3>{{ t.s2.typesTitle }}</h3>
-      <h4>{{ t.s2.personalTitle }}</h4>
-      <p>{{ t.s2.personalText }}</p>
-      <sc-for list="{{ personalList }}" as="item" hint-placeholder-count="3">
-        <div class="list-item">{{ item }}</div>
-      </sc-for>
-      <h4>{{ t.s2.usageTitle }}</h4>
-      <p>{{ t.s2.usageText1 }}</p>
-      <p>{{ t.s2.usageText2 }}</p>
-      <p>{{ t.s2.usageText3 }}</p>
-      <h3>{{ t.s2.cookiesTitle }}</h3>
-      <p>{{ t.s2.cookiesText1 }}</p>
-      <sc-for list="{{ cookieTypes }}" as="ct" hint-placeholder-count="2">
-        <div class="list-item"><span><strong style="color: #e9efee;">{{ ct.name }}.</strong> {{ ct.text }}</span></div>
-      </sc-for>
-      <p style="margin-top: 12px;">{{ t.s2.cookiesText2 }}</p>
-      <p>{{ t.s2.cookiesText3 }}</p>
-      <sc-for list="{{ cookieTable }}" as="ck" hint-placeholder-count="3">
-        <div class="cookie-block">
-          <div class="cookie-name">{{ ck.type }}</div>
-          <div class="cookie-meta"><span>{{ t.s2.typeLabel }}:</span> {{ ck.kind }} &nbsp;|&nbsp; <span>{{ t.s2.adminLabel }}:</span> {{ ck.admin }}</div>
-          <div class="cookie-purpose"><strong style="color: #e9efee;">{{ t.s2.purposeLabel }}:</strong> {{ ck.purpose }}</div>
-        </div>
-      </sc-for>
-    </div>
-
-    <!-- S3: Verwendung -->
-    <div class="card">
-      <div class="section-label">03</div>
-      <h2>{{ t.s3.title }}</h2>
-      <p>{{ t.s3.purposesIntro }}</p>
-      <sc-for list="{{ purposes }}" as="p" hint-placeholder-count="8">
-        <div class="list-item">{{ p }}</div>
-      </sc-for>
-      <h3 style="margin-top: 20px;">{{ t.s3.sharingTitle }}</h3>
-      <sc-for list="{{ sharing }}" as="sh" hint-placeholder-count="6">
-        <div class="sharing-item"><span class="sharing-label">{{ sh.label }}:</span> {{ sh.text }}</div>
-      </sc-for>
-    </div>
-
-    <!-- S4: Aufbewahrung -->
-    <div class="card">
-      <div class="section-label">04</div>
-      <h2>{{ t.s4.title }}</h2>
-      <p>{{ t.s4.text1 }}</p>
-      <p>{{ t.s4.text2 }}</p>
-    </div>
-
-    <!-- S5: Übermittlung -->
-    <div class="card">
-      <div class="section-label">05</div>
-      <h2>{{ t.s5.title }}</h2>
-      <p>{{ t.s5.text1 }}</p>
-      <p>{{ t.s5.text2 }}</p>
-      <p>{{ t.s5.text3 }}</p>
-    </div>
-
-    <!-- S6: Löschung -->
-    <div class="card">
-      <div class="section-label">06</div>
-      <h2>{{ t.s6.title }}</h2>
-      <p>{{ t.s6.text1 }}</p>
-      <p>{{ t.s6.text2 }}</p>
-      <p>{{ t.s6.text3 }}</p>
-      <p>{{ t.s6.text4 }}</p>
-    </div>
-
-    <!-- S7: Offenlegung -->
-    <div class="card">
-      <div class="section-label">07</div>
-      <h2>{{ t.s7.title }}</h2>
-      <h3>{{ t.s7.businessTitle }}</h3>
-      <p>{{ t.s7.businessText }}</p>
-      <h3>{{ t.s7.lawTitle }}</h3>
-      <p>{{ t.s7.lawText }}</p>
-      <h3>{{ t.s7.otherTitle }}</h3>
-      <p>{{ t.s7.otherText }}</p>
-      <sc-for list="{{ otherList }}" as="ol" hint-placeholder-count="5">
-        <div class="list-item">{{ ol }}</div>
-      </sc-for>
-    </div>
-
-    <!-- S8: Sicherheit -->
-    <div class="card">
-      <div class="section-label">08</div>
-      <h2>{{ t.s8.title }}</h2>
-      <p>{{ t.s8.text }}</p>
-    </div>
-
-    <!-- S9: Kinder -->
-    <div class="card">
-      <div class="section-label">09</div>
-      <h2>{{ t.s9.title }}</h2>
-      <p>{{ t.s9.text1 }}</p>
-      <p>{{ t.s9.text2 }}</p>
-    </div>
-
-    <!-- S10: Links -->
-    <div class="card">
-      <div class="section-label">10</div>
-      <h2>{{ t.s10.title }}</h2>
-      <p>{{ t.s10.text1 }}</p>
-      <p>{{ t.s10.text2 }}</p>
-    </div>
-
-    <!-- S11: Änderungen -->
-    <div class="card">
-      <div class="section-label">11</div>
-      <h2>{{ t.s11.title }}</h2>
-      <p>{{ t.s11.text1 }}</p>
-      <p>{{ t.s11.text2 }}</p>
-      <p>{{ t.s11.text3 }}</p>
-    </div>
-
-    <!-- S12: Kontakt -->
-    <div class="card">
-      <div class="section-label">12</div>
-      <h2>{{ t.s12.title }}</h2>
-      <p>{{ t.s12.text }}</p>
-      <p><strong style="color: #e9efee;">{{ t.s12.emailLabel }}</strong> <a href="mailto:envershala1989@gmail.com" data-hover style="color: var(--green); text-decoration: none; transition: color .2s, text-shadow .2s;" style-hover="color: var(--text); text-shadow: 0 0 10px rgba(52,211,153,0.4);">envershala1989@gmail.com</a></p>
-      <p><strong style="color: #e9efee;">{{ t.s12.siteLabel }}</strong> <a href="https://www.enver-shala.de" data-hover style="color: var(--green); text-decoration: none; transition: color .2s, text-shadow .2s;" style-hover="color: var(--text); text-shadow: 0 0 10px rgba(52,211,153,0.4);">www.enver-shala.de</a></p>
-    </div>
+    <sc-for list="{{ sections }}" as="sec" hint-placeholder-count="10">
+      <div class="card">
+        <div class="section-label">{{ sec.n }}</div>
+        <h2>{{ sec.title }}</h2>
+        <sc-for list="{{ sec.paras }}" as="p" hint-placeholder-count="2">
+          <p>{{ p }}</p>
+        </sc-for>
+        <sc-for list="{{ sec.items }}" as="it" hint-placeholder-count="0">
+          <div class="list-item">{{ it }}</div>
+        </sc-for>
+        <sc-for list="{{ sec.paras2 }}" as="p2" hint-placeholder-count="0">
+          <p>{{ p2 }}</p>
+        </sc-for>
+      </div>
+    </sc-for>
 
   </main>
 
@@ -232,239 +100,157 @@
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:&quot;100%&quot;,&quot;height&quot;:&quot;100%&quot;}}">
 class Component extends DCLogic {
-  state = { lang: 'en' };
+  state = { lang: 'de' };
   cursorRingRef = React.createRef();
 
   CONTENT = {
     de: {
       nav: { back: 'Zurück zum Portfolio' },
       heading: 'Datenschutzerklärung',
-      lastUpdated: 'Zuletzt aktualisiert: 26. Februar 2025',
-      intro1: 'Diese Datenschutzrichtlinie beschreibt meine Richtlinien und Verfahren zur Erhebung, Verwendung und Offenlegung Ihrer Daten bei der Nutzung des Dienstes und informiert Sie über Ihre Datenschutzrechte sowie darüber, wie das Gesetz Sie schützt.',
-      intro2: 'Ich nutze Ihre personenbezogenen Daten zur Bereitstellung und Verbesserung des Dienstes. Durch die Nutzung des Dienstes erklären Sie sich mit der Erhebung und Verwendung von Informationen gemäß dieser Datenschutzrichtlinie einverstanden.',
-      s1: {
-        title: 'Interpretation und Definitionen',
-        interpTitle: 'Interpretation',
-        interpText: 'Die Wörter, deren Anfangsbuchstabe großgeschrieben ist, haben die unter den nachstehenden Bedingungen definierten Bedeutungen. Die folgenden Definitionen gelten unabhängig davon, ob sie im Singular oder im Plural erscheinen.',
-        defsTitle: 'Definitionen',
-        defsIntro: 'Für die Zwecke dieser Datenschutzrichtlinie:',
-        defs: [
-          { term: 'Konto', body: 'bezeichnet ein eindeutiges Konto, das für Sie erstellt wird, um auf meinen Dienst oder Teile davon zuzugreifen.' },
-          { term: 'Tochtergesellschaft', body: 'bezeichnet eine juristische Person, die eine Partei kontrolliert, von ihr kontrolliert wird oder unter gemeinsamer Kontrolle mit ihr steht, wobei „Kontrolle" den Besitz von 50 % oder mehr der stimmberechtigten Anteile bedeutet.' },
-          { term: 'Unternehmen', body: '(in dieser Vereinbarung als „ich", „Ich", „Mich" oder „Mein" bezeichnet) bezieht sich auf Enver Shala.' },
-          { term: 'Cookies', body: 'sind kleine Dateien, die von einer Website auf Ihrem Computer, Mobilgerät oder einem anderen Gerät abgelegt werden und die Details Ihres Browserverlaufs auf dieser Website enthalten.' },
-          { term: 'Land', body: 'bezieht sich auf: Baden-Württemberg, Deutschland.' },
-          { term: 'Gerät', body: 'bezeichnet jedes Gerät, das auf den Dienst zugreifen kann, wie z. B. ein Computer, ein Mobiltelefon oder ein digitales Tablet.' },
-          { term: 'Personenbezogene Daten', body: 'sind alle Informationen, die sich auf eine identifizierte oder identifizierbare natürliche Person beziehen.' },
-          { term: 'Dienst', body: 'bezieht sich auf die Website.' },
-          { term: 'Dienstanbieter', body: 'bezeichnet jede natürliche oder juristische Person, die die Daten im Auftrag meinerseits verarbeitet – Drittunternehmen oder Einzelpersonen, die ich zur Unterstützung oder Analyse des Dienstes beschäftigt.' },
-          { term: 'Nutzungsdaten', body: 'bezeichnet automatisch erfasste Daten, die entweder durch die Nutzung des Dienstes generiert oder aus der Dienstinfrastruktur selbst stammen (z. B. die Dauer eines Seitenbesuchs).' },
-          { term: 'Website', body: 'bezieht sich auf Enver Shala, zugänglich unter https://www.enver-shala.de' },
-          { term: 'Sie', body: 'bezeichnet die natürliche Person, die auf den Dienst zugreift oder ihn nutzt, bzw. ich oder eine andere juristische Person, in deren Namen diese Person auf den Dienst zugreift.' }
-        ]
-      },
-      s2: {
-        title: 'Erhebung und Nutzung Ihrer personenbezogenen Daten',
-        typesTitle: 'Arten der erhobenen Daten',
-        personalTitle: 'Personenbezogene Daten',
-        personalText: 'Bei der Nutzung meines Dienstes bitte ich Sie möglicherweise, mir bestimmte personenbezogene Daten mitzuteilen, die zur Kontaktaufnahme oder Identifizierung verwendet werden können. Personenbezogene Daten können unter anderem umfassen:',
-        personalList: ['E-Mail-Adresse', 'Vor- und Nachname', 'Nutzungsdaten'],
-        usageTitle: 'Nutzungsdaten',
-        usageText1: 'Nutzungsdaten werden bei der Nutzung des Dienstes automatisch erfasst.',
-        usageText2: 'Nutzungsdaten können Informationen wie die IP-Adresse Ihres Geräts, den Browsertyp, die Browserversion, die von Ihnen besuchten Seiten meines Dienstes, Datum und Uhrzeit Ihres Besuchs, die auf diesen Seiten verbrachte Zeit, eindeutige Gerätekennungen und andere Diagnosedaten umfassen.',
-        usageText3: 'Wenn Sie über ein Mobilgerät auf den Dienst zugreifen, kann ich bestimmte Informationen automatisch erfassen, u. a. die Art des Mobilgeräts, Ihre Mobilgeräte-ID, die IP-Adresse, das Betriebssystem, den Browsertyp und andere Diagnosedaten.',
-        cookiesTitle: 'Tracking-Technologien und Cookies',
-        cookiesText1: 'Ich verwende Cookies und ähnliche Tracking-Technologien, um die Aktivität auf meinem Dienst zu verfolgen und bestimmte Informationen zu speichern. Die eingesetzten Technologien können umfassen:',
-        cookieTypes: [
-          { name: 'Cookies oder Browser-Cookies', text: 'Ein Cookie ist eine kleine Datei auf Ihrem Gerät. Sie können Ihren Browser anweisen, Cookies abzulehnen. Wenn Sie Cookies nicht akzeptieren, können Sie möglicherweise einige Teile meines Dienstes nicht nutzen.' },
-          { name: 'Web Beacons', text: 'Bestimmte Bereiche meines Dienstes und meine E-Mails können Web Beacons (auch als Clear Gifs oder Pixel Tags bezeichnet) enthalten, die mir ermöglichen, Seitenbesuche zu zählen und Website-Statistiken zu erheben.' }
-        ],
-        cookiesText2: 'Cookies können „dauerhaft" oder „Session Cookies" sein. Dauerhafte Cookies verbleiben auf Ihrem Gerät, wenn Sie offline gehen, während Session Cookies beim Schließen des Browsers gelöscht werden.',
-        cookiesText3: 'Ich verwende sowohl Session Cookies als auch dauerhafte Cookies für die folgenden Zwecke:',
-        typeLabel: 'Typ', adminLabel: 'Verwaltet von', purposeLabel: 'Zweck',
-        cookieTable: [
-          { type: 'Notwendige / Wesentliche Cookies', kind: 'Session Cookies', admin: 'Mir', purpose: 'Diese Cookies sind unerlässlich, um Ihnen die Dienste der Website bereitzustellen und Ihnen die Nutzung ihrer Funktionen zu ermöglichen. Ohne diese Cookies können die angeforderten Dienste nicht bereitgestellt werden.' },
-          { type: 'Cookie-Richtlinien / Einwilligungs-Cookies', kind: 'Dauerhafte Cookies', admin: 'Mir', purpose: 'Diese Cookies erkennen, ob Nutzer der Verwendung von Cookies auf der Website zugestimmt haben.' },
-          { type: 'Funktionale Cookies', kind: 'Dauerhafte Cookies', admin: 'Mir', purpose: 'Diese Cookies ermöglichen es mir, Ihre Entscheidungen bei der Nutzung der Website zu speichern, z. B. Ihre Anmeldedaten oder Sprachpräferenzen, um Ihnen eine persönlichere Erfahrung zu bieten.' }
-        ]
-      },
-      s3: {
-        title: 'Verwendung Ihrer personenbezogenen Daten',
-        purposesIntro: 'Ich kann personenbezogene Daten für folgende Zwecke verwenden:',
-        purposes: [
-          'Zur Bereitstellung und Aufrechterhaltung meines Dienstes, einschließlich der Überwachung der Nutzung.',
-          'Zur Verwaltung Ihres Kontos und Ihrer Registrierung als Nutzer des Dienstes.',
-          'Zur Vertragserfüllung: Entwicklung und Abwicklung von Kauf- oder anderen Verträgen.',
-          'Zur Kontaktaufnahme per E-Mail, Telefon, SMS oder anderen elektronischen Kommunikationsformen bezüglich Updates oder informativer Mitteilungen.',
-          'Um Ihnen Neuigkeiten, Sonderangebote und allgemeine Informationen zu übermitteln, sofern Sie dem nicht widersprochen haben.',
-          'Zur Bearbeitung und Verwaltung Ihrer an mich gerichteten Anfragen.',
-          'Für Unternehmensübertragungen: zur Bewertung oder Durchführung von Fusionen, Veräußerungen oder anderen Übertragungen von Unternehmenswerten.',
-          'Für andere Zwecke: Datenanalyse, Identifizierung von Nutzungstrends und Verbesserung meines Dienstes.'
-        ],
-        sharingTitle: 'Weitergabe Ihrer personenbezogenen Daten',
-        sharing: [
-          { label: 'Mit Dienstanbietern', text: 'Ich kann Ihre personenbezogenen Daten mit Dienstanbietern teilen, um die Nutzung meines Dienstes zu überwachen und zu analysieren.' },
-          { label: 'Bei Unternehmensübertragungen', text: 'Ich kann Ihre personenbezogenen Daten im Zusammenhang mit Verhandlungen über eine Fusion, einen Verkauf von Unternehmenswerten oder eine Finanzierung übertragen.' },
-          { label: 'Mit Tochtergesellschaften', text: 'Ich kann Ihre Daten mit meinen Tochtergesellschaften teilen, wobei ich verlange, dass diese die Datenschutzrichtlinie einhalten.' },
-          { label: 'Mit Geschäftspartnern', text: 'Ich kann Ihre Daten mit Geschäftspartnern teilen, um Ihnen bestimmte Produkte, Dienstleistungen oder Aktionen anzubieten.' },
-          { label: 'Mit anderen Nutzern', text: 'Wenn Sie personenbezogene Daten in öffentlichen Bereichen teilen, können diese von allen Nutzern eingesehen und öffentlich verbreitet werden.' },
-          { label: 'Mit Ihrer Einwilligung', text: 'Ich kann Ihre personenbezogenen Daten für jeden anderen Zweck mit Ihrer ausdrücklichen Einwilligung offenlegen.' }
-        ]
-      },
-      s4: {
-        title: 'Aufbewahrung Ihrer personenbezogenen Daten',
-        text1: 'Ich bewahre Ihre personenbezogenen Daten nur so lange auf, wie es für die in dieser Datenschutzrichtlinie dargelegten Zwecke erforderlich ist – einschließlich der Erfüllung gesetzlicher Verpflichtungen, Beilegung von Streitigkeiten und Durchsetzung meiner Richtlinien.',
-        text2: 'Nutzungsdaten werden im Allgemeinen für einen kürzeren Zeitraum aufbewahrt, es sei denn, sie werden zur Verbesserung der Sicherheit oder Funktionalität des Dienstes benötigt oder ich gesetzlich zur längeren Aufbewahrung verpflichtet bin.'
-      },
-      s5: {
-        title: 'Übermittlung Ihrer personenbezogenen Daten',
-        text1: 'Ihre Daten, einschließlich personenbezogener Daten, werden in den Betriebsbüros meinerseits und an allen anderen Orten verarbeitet, an denen sich die an der Verarbeitung beteiligten Parteien befinden. Dies bedeutet, dass Ihre Daten auf Computer außerhalb Ihrer Gerichtsbarkeit übertragen werden können, wo andere Datenschutzgesetze gelten.',
-        text2: 'Ihre Einwilligung in diese Datenschutzrichtlinie sowie die anschließende Übermittlung solcher Informationen stellt Ihre Zustimmung zu dieser Übertragung dar.',
-        text3: 'Ich werde alle erforderlichen Schritte unternehmen, um sicherzustellen, dass Ihre Daten sicher und in Übereinstimmung mit dieser Datenschutzrichtlinie behandelt werden. Eine Übertragung Ihrer personenbezogenen Daten findet nur statt, wenn angemessene Schutzmaßnahmen vorhanden sind.'
-      },
-      s6: {
-        title: 'Löschung Ihrer personenbezogenen Daten',
-        text1: 'Sie haben das Recht, die Löschung der über Sie erhobenen personenbezogenen Daten zu verlangen oder mich bei der Löschung zu unterstützen.',
-        text2: 'Mein Dienst kann Ihnen die Möglichkeit geben, bestimmte Informationen über Sie innerhalb des Dienstes zu löschen.',
-        text3: 'Sie können Ihre Daten jederzeit aktualisieren, berichtigen oder löschen, indem Sie sich in Ihr Konto einloggen (sofern vorhanden) und den Bereich der Kontoeinstellungen aufrufen. Sie können mich auch kontaktieren, um Zugang zu Ihren personenbezogenen Daten zu erhalten, diese zu korrigieren oder zu löschen.',
-        text4: 'Bitte beachten Sie, dass ich bestimmte Informationen aufbewahren müssen, wenn ich eine gesetzliche Verpflichtung oder eine rechtmäßige Grundlage dafür haben.'
-      },
-      s7: {
-        title: 'Offenlegung Ihrer personenbezogenen Daten',
-        businessTitle: 'Geschäftstransaktionen',
-        businessText: 'Wenn ich an einer Fusion, einem Erwerb oder einem Verkauf von Vermögenswerten beteiligt bin, können Ihre personenbezogenen Daten übertragen werden. Ich werde Sie benachrichtigen, bevor Ihre Daten übertragen werden und einer anderen Datenschutzrichtlinie unterliegen.',
-        lawTitle: 'Strafverfolgung',
-        lawText: 'Unter bestimmten Umständen kann ich verpflichtet sein, Ihre personenbezogenen Daten offenzulegen, wenn dies gesetzlich vorgeschrieben ist oder auf gültige Anfragen öffentlicher Behörden (z. B. eines Gerichts oder einer Regierungsbehörde) hin.',
-        otherTitle: 'Sonstige rechtliche Anforderungen',
-        otherText: 'Ich kann Ihre personenbezogenen Daten in dem guten Glauben offenlegen, dass eine solche Maßnahme erforderlich ist, um:',
-        otherList: [
-          'einer rechtlichen Verpflichtung nachzukommen',
-          'die Rechte oder das Eigentum meinerseits zu schützen und zu verteidigen',
-          'mögliches Fehlverhalten im Zusammenhang mit dem Dienst zu verhindern oder zu untersuchen',
-          'die persönliche Sicherheit der Nutzer des Dienstes oder der Öffentlichkeit zu schützen',
-          'sich vor rechtlicher Haftung zu schützen'
-        ]
-      },
-      s8: { title: 'Sicherheit Ihrer personenbezogenen Daten', text: 'Die Sicherheit Ihrer personenbezogenen Daten ist mir wichtig, aber denken Sie daran, dass keine Übertragungsmethode über das Internet oder elektronische Speichermethode zu 100 % sicher ist. Obwohl ich mich bemühe, kommerziell akzeptable Mittel zum Schutz Ihrer Daten zu verwenden, kann ich deren absolute Sicherheit nicht garantieren.' },
-      s9: { title: 'Datenschutz für Kinder', text1: 'Mein Dienst richtet sich nicht an Personen unter 13 Jahren. Ich erhebe wissentlich keine personenbezogenen Daten von Personen unter 13 Jahren. Wenn Sie als Elternteil wissen, dass Ihr Kind mir personenbezogene Daten mitgeteilt hat, kontaktieren Sie mich bitte. Wenn ich feststelle, dass ich solche Daten ohne elterliche Einwilligung erhoben habe, ergreife ich Maßnahmen, um diese Informationen zu entfernen.', text2: 'Wenn ich auf Einwilligung als rechtliche Grundlage angewiesen bin und Ihr Land die Einwilligung eines Elternteils erfordert, kann ich die Einwilligung Ihrer Eltern vor der Datenerhebung einholen.' },
-      s10: { title: 'Links zu anderen Websites', text1: 'Mein Dienst kann Links zu anderen Websites enthalten, die nicht von mir betrieben werden. Wenn Sie auf einen Drittanbieter-Link klicken, werden Sie auf die Website dieses Drittanbieters weitergeleitet. Ich empfehlen Ihnen dringend, die Datenschutzrichtlinie jeder von Ihnen besuchten Website zu überprüfen.', text2: 'Ich habe keine Kontrolle über den Inhalt, die Datenschutzrichtlinien oder die Praktiken von Websites oder Diensten Dritter und übernehme keine Verantwortung dafür.' },
-      s11: { title: 'Änderungen dieser Datenschutzrichtlinie', text1: 'Ich können meine Datenschutzrichtlinie von Zeit zu Zeit aktualisieren. Ich werden Sie über Änderungen informieren, indem ich die neue Datenschutzrichtlinie auf dieser Seite veröffentlichen.', text2: 'Ich werden Sie per E-Mail und/oder durch einen auffälligen Hinweis auf meinem Dienst benachrichtigen, bevor die Änderung in Kraft tritt, und das Datum „Zuletzt aktualisiert" oben in dieser Datenschutzrichtlinie aktualisieren.', text3: 'Ich empfehlen Ihnen, diese Datenschutzrichtlinie regelmäßig auf Änderungen zu überprüfen. Änderungen sind wirksam, sobald sie auf dieser Seite veröffentlicht werden.' },
-      s12: { title: 'Kontakt', text: 'Wenn Sie Fragen zu dieser Datenschutzrichtlinie haben, können Sie mich kontaktieren:', emailLabel: 'Per E-Mail:', siteLabel: 'Durch den Besuch dieser Seite auf meiner Website:' }
+      lastUpdated: 'Stand: 31. Dezember 2026',
+      sections: [
+        { n: '01', title: 'Verantwortlicher', paras: [
+          'Verantwortlich für die Datenverarbeitung auf dieser Website im Sinne der Datenschutz-Grundverordnung (DSGVO) ist:',
+          'Enver Shala, Gartenstr. 86, 70734 Fellbach, Deutschland. E-Mail: envershala1989@gmail.com',
+          'Ein Datenschutzbeauftragter ist nicht bestellt, da hierzu keine gesetzliche Pflicht besteht.'
+        ], items: [], paras2: [] },
+        { n: '02', title: 'Das Wichtigste in Kürze', paras: [
+          'Diese Website ist ein persönliches Portfolio. Ich verarbeite so wenige Daten wie möglich:'
+        ], items: [
+          'Keine Cookies, kein Tracking, keine Analyse- oder Statistikdienste, keine Werbung.',
+          'Keine eingebundenen Inhalte Dritter: Schriften, Skripte und Bilder liegen alle auf meinem eigenen Webspace. Beim Aufruf der Seite werden keine Daten an Dritte wie Google, Social-Media-Anbieter oder CDNs übertragen.',
+          'Personenbezogene Daten fallen nur an, wenn Sie die Seite aufrufen (Server-Logfiles) oder mir über das Kontaktformular bzw. per E-Mail schreiben.'
+        ], paras2: [] },
+        { n: '03', title: 'Hosting und Server-Logfiles', paras: [
+          'Die Website wird bei ALL-INKL.COM – Neue Medien Münnich, Inhaber René Münnich, Hauptstraße 68, 02742 Friedersdorf, Deutschland, gehostet. Die Server stehen in Deutschland.',
+          'Beim Aufruf der Seite übermittelt Ihr Browser technisch notwendige Informationen, die der Server automatisch in Logfiles speichert:'
+        ], items: [
+          'IP-Adresse des anfragenden Geräts',
+          'Datum und Uhrzeit des Zugriffs',
+          'aufgerufene Seite bzw. Datei, HTTP-Statuscode und übertragene Datenmenge',
+          'Referrer-URL (die zuvor besuchte Seite), sofern Ihr Browser sie übermittelt',
+          'Browsertyp, Browserversion und Betriebssystem'
+        ], paras2: [
+          'Diese Daten werden ausschließlich verarbeitet, um die Website auszuliefern, ihren stabilen Betrieb zu gewährleisten und Angriffe oder Missbrauch zu erkennen. Eine Zusammenführung mit anderen Datenquellen oder eine Auswertung zu Marketingzwecken findet nicht statt.',
+          'Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO. Mein berechtigtes Interesse liegt in der sicheren und fehlerfreien Bereitstellung der Website. Die Logfiles werden vom Hoster nach kurzer Zeit automatisch gelöscht bzw. anonymisiert.',
+          'Mit dem Hoster besteht ein Vertrag über die Auftragsverarbeitung nach Art. 28 DSGVO.'
+        ] },
+        { n: '04', title: 'SSL-/TLS-Verschlüsselung', paras: [
+          'Diese Seite nutzt aus Sicherheitsgründen eine SSL- bzw. TLS-Verschlüsselung. Eine verschlüsselte Verbindung erkennen Sie an „https://“ und dem Schloss-Symbol in der Adresszeile. So können Daten, die Sie an mich übermitteln, nicht von Dritten mitgelesen werden.'
+        ], items: [], paras2: [] },
+        { n: '05', title: 'Kontaktformular und E-Mail', paras: [
+          'Wenn Sie mir über das Kontaktformular oder per E-Mail schreiben, verarbeite ich die von Ihnen angegebenen Daten, um Ihre Anfrage zu bearbeiten und zu beantworten:'
+        ], items: [
+          'Name, E-Mail-Adresse und Ihre Nachricht (Pflichtangaben im Formular)',
+          'Zum Schutz vor Missbrauch (Spam) wird die Zahl der Anfragen pro Gerät für 10 Minuten begrenzt. Dafür speichert der Server kurzzeitig einen nicht umkehrbaren Hashwert Ihrer IP-Adresse zusammen mit einem Zähler. Die IP-Adresse selbst wird dabei nicht gespeichert.'
+        ], paras2: [
+          'Die Formulardaten werden über den Mailserver meines Hosters als E-Mail an mein Postfach bei Google (Gmail) zugestellt. Anbieter ist die Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland. Dabei kann es zu einer Übermittlung an die Google LLC in den USA kommen. Google LLC ist nach dem EU-US Data Privacy Framework zertifiziert; für die USA besteht damit ein Angemessenheitsbeschluss der EU-Kommission (Art. 45 DSGVO).',
+          'Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO, wenn Ihre Anfrage mit einem Vertrag oder vorvertraglichen Maßnahmen zusammenhängt, z. B. einem Projekt- oder Jobangebot. In allen anderen Fällen ist es Art. 6 Abs. 1 lit. f DSGVO; mein berechtigtes Interesse liegt in der Beantwortung der an mich gerichteten Anfragen. Die Missbrauchsbegrenzung beruht ebenfalls auf Art. 6 Abs. 1 lit. f DSGVO.',
+          'Ihre Angaben bleiben bei mir, bis der Zweck entfällt, in der Regel also, wenn Ihre Anfrage abschließend bearbeitet ist. Gesetzliche Aufbewahrungspflichten bleiben unberührt. Die Angabe der Daten ist freiwillig; ohne sie kann ich Ihre Anfrage jedoch nicht beantworten.'
+        ] },
+        { n: '06', title: 'Speicherung im Browser (Local Storage)', paras: [
+          'Die Website speichert im Local Storage Ihres Browsers lediglich, ob Sie die Animationen ein- oder ausgeschaltet haben (Eintrag „motion“). Das ist keine personenbezogene Angabe, sie verlässt Ihr Gerät nicht und wird nicht an mich übertragen.',
+          'Die Speicherung ist unbedingt erforderlich, um die von Ihnen ausdrücklich gewählte Einstellung beizubehalten (§ 25 Abs. 2 Nr. 2 TDDDG). Sie können den Eintrag jederzeit über die Einstellungen Ihres Browsers löschen.'
+        ], items: [], paras2: [] },
+        { n: '07', title: 'Links zu anderen Websites', paras: [
+          'Die Website enthält Links zu externen Angeboten, z. B. GitHub, LinkedIn und Projekten, die ich umgesetzt habe. Diese Links sind einfache Verweise: Daten werden erst übertragen, wenn Sie einen Link anklicken. Für die Datenverarbeitung auf den verlinkten Seiten ist der jeweilige Anbieter verantwortlich.'
+        ], items: [], paras2: [] },
+        { n: '08', title: 'Ihre Rechte', paras: [
+          'Sie haben gegenüber mir folgende Rechte hinsichtlich der Sie betreffenden personenbezogenen Daten:'
+        ], items: [
+          'Auskunft (Art. 15 DSGVO)',
+          'Berichtigung (Art. 16 DSGVO)',
+          'Löschung (Art. 17 DSGVO)',
+          'Einschränkung der Verarbeitung (Art. 18 DSGVO)',
+          'Datenübertragbarkeit (Art. 20 DSGVO)',
+          'Widerruf einer erteilten Einwilligung mit Wirkung für die Zukunft (Art. 7 Abs. 3 DSGVO)'
+        ], paras2: [
+          'Widerspruchsrecht (Art. 21 DSGVO): Soweit ich Ihre Daten auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO verarbeite, können Sie aus Gründen, die sich aus Ihrer besonderen Situation ergeben, jederzeit widersprechen. Ich verarbeite die Daten dann nicht mehr, es sei denn, es liegen zwingende schutzwürdige Gründe vor oder die Verarbeitung dient der Geltendmachung, Ausübung oder Verteidigung von Rechtsansprüchen.',
+          'Für alle Anliegen genügt eine formlose E-Mail an envershala1989@gmail.com.'
+        ] },
+        { n: '09', title: 'Beschwerderecht bei der Aufsichtsbehörde', paras: [
+          'Sie haben das Recht, sich bei einer Datenschutz-Aufsichtsbehörde zu beschweren (Art. 77 DSGVO). Für mich zuständig ist:',
+          'Der Landesbeauftragte für den Datenschutz und die Informationsfreiheit Baden-Württemberg, Heilbronner Straße 35, 70191 Stuttgart, www.baden-wuerttemberg.datenschutz.de'
+        ], items: [], paras2: [] },
+        { n: '10', title: 'Automatisierte Entscheidungen und Änderungen', paras: [
+          'Eine automatisierte Entscheidungsfindung einschließlich Profiling (Art. 22 DSGVO) findet nicht statt.',
+          'Ich passe diese Datenschutzerklärung an, wenn sich die Website oder die Rechtslage ändert. Es gilt die jeweils hier veröffentlichte Fassung.'
+        ], items: [], paras2: [] }
+      ]
     },
     en: {
-      nav: { back: 'Back to Portfolio' },
+      nav: { back: 'Back to portfolio' },
       heading: 'Privacy Policy',
-      lastUpdated: 'Last updated: February 26, 2025',
-      intro1: 'This Privacy Policy describes my policies and procedures on the collection, use and disclosure of Your information when You use the Service and tells You about Your privacy rights and how the law protects You.',
-      intro2: 'I use Your Personal data to provide and improve the Service. By using the Service, You agree to the collection and use of information in accordance with this Privacy Policy.',
-      s1: {
-        title: 'Interpretation and Definitions',
-        interpTitle: 'Interpretation',
-        interpText: 'The words of which the initial letter is capitalized have meanings defined under the following conditions. The following definitions shall have the same meaning regardless of whether they appear in singular or in plural.',
-        defsTitle: 'Definitions',
-        defsIntro: 'For the purposes of this Privacy Policy:',
-        defs: [
-          { term: 'Account', body: 'means a unique account created for You to access my Service or parts of my Service.' },
-          { term: 'Affiliate', body: 'means an entity that controls, is controlled by or is under common control with a party, where "control" means ownership of 50% or more of the shares, equity interest or other securities entitled to vote for election of directors or other managing authority.' },
-          { term: 'Company', body: '(referred to as either "I", "Me" or "My" in this Agreement) refers to Enver Shala.' },
-          { term: 'Cookies', body: 'are small files that are placed on Your computer, mobile device or any other device by a website, containing the details of Your browsing history on that website among its many uses.' },
-          { term: 'Country', body: 'refers to: Baden-Württemberg, Germany.' },
-          { term: 'Device', body: 'means any device that can access the Service such as a computer, a cellphone or a digital tablet.' },
-          { term: 'Personal Data', body: 'is any information that relates to an identified or identifiable individual.' },
-          { term: 'Service', body: 'refers to the Website.' },
-          { term: 'Service Provider', body: 'means any natural or legal person who processes the data on behalf of me. It refers to third-party companies or individuals employed by me to facilitate the Service or to assist me in analyzing how the Service is used.' },
-          { term: 'Usage Data', body: 'refers to data collected automatically, either generated by the use of the Service or from the Service infrastructure itself (for example, the duration of a page visit).' },
-          { term: 'Website', body: 'refers to Enver Shala, accessible from https://www.enver-shala.de' },
-          { term: 'You', body: 'means the individual accessing or using the Service, or the company, or other legal entity on behalf of which such individual is accessing or using the Service, as applicable.' }
-        ]
-      },
-      s2: {
-        title: 'Collecting and Using Your Personal Data',
-        typesTitle: 'Types of Data Collected',
-        personalTitle: 'Personal Data',
-        personalText: 'While using my Service, I may ask You to provide me with certain personally identifiable information that can be used to contact or identify You. Personally identifiable information may include, but is not limited to:',
-        personalList: ['Email address', 'First name and last name', 'Usage Data'],
-        usageTitle: 'Usage Data',
-        usageText1: 'Usage Data is collected automatically when using the Service.',
-        usageText2: 'Usage Data may include information such as Your Device\'s Internet Protocol address (e.g. IP address), browser type, browser version, the pages of my Service that You visit, the time and date of Your visit, the time spent on those pages, unique device identifiers and other diagnostic data.',
-        usageText3: 'When You access the Service by or through a mobile device, I may collect certain information automatically, including, but not limited to, the type of mobile device You use, Your mobile device unique ID, the IP address of Your mobile device, Your mobile operating system, the type of mobile Internet browser You use, unique device identifiers and other diagnostic data.',
-        cookiesTitle: 'Tracking Technologies and Cookies',
-        cookiesText1: 'I use Cookies and similar tracking technologies to track the activity on my Service and store certain information. Tracking technologies used are beacons, tags, and scripts to collect and track information and to improve and analyze my Service. The technologies I use may include:',
-        cookieTypes: [
-          { name: 'Cookies or Browser Cookies', text: 'A cookie is a small file placed on Your Device. You can instruct Your browser to refuse all Cookies or to indicate when a Cookie is being sent. However, if You do not accept Cookies, You may not be able to use some parts of my Service.' },
-          { name: 'Web Beacons', text: 'Certain sections of my Service and my emails may contain small electronic files known as web beacons (also referred to as clear gifs, pixel tags, and single-pixel gifs) that permit me, for example, to count users who have visited those pages or opened an email and for other related website statistics.' }
-        ],
-        cookiesText2: 'Cookies can be "Persistent" or "Session" Cookies. Persistent Cookies remain on Your personal computer or mobile device when You go offline, while Session Cookies are deleted as soon as You close Your web browser.',
-        cookiesText3: 'I use both Session and Persistent Cookies for the purposes set out below:',
-        typeLabel: 'Type', adminLabel: 'Administered by', purposeLabel: 'Purpose',
-        cookieTable: [
-          { type: 'Necessary / Essential Cookies', kind: 'Session Cookies', admin: 'Me', purpose: 'These Cookies are essential to provide You with services available through the Website and to enable You to use some of its features. They help to authenticate users and prevent fraudulent use of user accounts. Without these Cookies, the services that You have asked for cannot be provided.' },
-          { type: 'Cookies Policy / Notice Acceptance Cookies', kind: 'Persistent Cookies', admin: 'Me', purpose: 'These Cookies identify if users have accepted the use of cookies on the Website.' },
-          { type: 'Functionality Cookies', kind: 'Persistent Cookies', admin: 'Me', purpose: 'These Cookies allow me to remember choices You make when You use the Website, such as remembering your login details or language preference. The purpose of these Cookies is to provide You with a more personal experience and to avoid You having to re-enter your preferences every time You use the Website.' }
-        ]
-      },
-      s3: {
-        title: 'Use of Your Personal Data',
-        purposesIntro: 'I may use Personal Data for the following purposes:',
-        purposes: [
-          'To provide and maintain my Service, including to monitor the usage of my Service.',
-          'To manage Your Account: to manage Your registration as a user of the Service.',
-          'For the performance of a contract: the development, compliance and undertaking of the purchase contract for the products, items or services You have purchased or of any other contract with me through the Service.',
-          'To contact You by email, telephone calls, SMS, or other equivalent forms of electronic communication regarding updates or informative communications related to the functionalities or contracted services.',
-          'To provide You with news, special offers and general information about other goods, services and events which I offer that are similar to those that you have already purchased or enquired about unless You have opted not to receive such information.',
-          'To manage Your requests: To attend and manage Your requests to me.',
-          'For business transfers: I may use Your information to evaluate or conduct a merger, divestiture, restructuring, reorganization, dissolution, or other sale or transfer of some or all of my assets.',
-          'For other purposes: I may use Your information for other purposes, such as data analysis, identifying usage trends, and to evaluate and improve my Service.'
-        ],
-        sharingTitle: 'Sharing Your Personal Information',
-        sharing: [
-          { label: 'With Service Providers', text: 'I may share Your personal information with Service Providers to monitor and analyze the use of my Service, to contact You.' },
-          { label: 'For business transfers', text: 'I may share or transfer Your personal information in connection with, or during negotiations of, any merger, sale of Company assets, financing, or acquisition of all or a portion of my business to another company.' },
-          { label: 'With Affiliates', text: 'I may share Your information with my affiliates, in which case I will require those affiliates to honor this Privacy Policy.' },
-          { label: 'With business partners', text: 'I may share Your information with my business partners to offer You certain products, services or promotions.' },
-          { label: 'With other users', text: 'When You share personal information or otherwise interact in the public areas with other users, such information may be viewed by all users and may be publicly distributed outside.' },
-          { label: 'With Your consent', text: 'I may disclose Your personal information for any other purpose with Your consent.' }
-        ]
-      },
-      s4: {
-        title: 'Retention of Your Personal Data',
-        text1: 'I will retain Your Personal Data only for as long as is necessary for the purposes set out in this Privacy Policy. I will retain and use Your Personal Data to the extent necessary to comply with my legal obligations, resolve disputes, and enforce my legal agreements and policies.',
-        text2: 'I will also retain Usage Data for internal analysis purposes. Usage Data is generally retained for a shorter period of time, except when this data is used to strengthen the security or to improve the functionality of my Service, or I am legally obligated to retain this data for longer time periods.'
-      },
-      s5: {
-        title: 'Transfer of Your Personal Data',
-        text1: 'Your information, including Personal Data, is processed at my operating offices and in any other places where the parties involved in the processing are located. It means that this information may be transferred to — and maintained on — computers located outside of Your state, province, country or other governmental jurisdiction where the data protection laws may differ than those from Your jurisdiction.',
-        text2: 'Your consent to this Privacy Policy followed by Your submission of such information represents Your agreement to that transfer.',
-        text3: 'I will take all steps reasonably necessary to ensure that Your data is treated securely and in accordance with this Privacy Policy and no transfer of Your Personal Data will take place to an organization or a country unless there are adequate controls in place including the security of Your data and other personal information.'
-      },
-      s6: {
-        title: 'Delete Your Personal Data',
-        text1: 'You have the right to delete or request that I assist in deleting the Personal Data that I have collected about You.',
-        text2: 'My Service may give You the ability to delete certain information about You from within the Service.',
-        text3: 'You may update, amend, or delete Your information at any time by signing in to Your Account, if you have one, and visiting the account settings section that allows you to manage Your personal information. You may also contact me to request access to, correct, or delete any personal information that You have provided to me.',
-        text4: 'Please note, however, that I may need to retain certain information when I have a legal obligation or lawful basis to do so.'
-      },
-      s7: {
-        title: 'Disclosure of Your Personal Data',
-        businessTitle: 'Business Transactions',
-        businessText: 'If I am involved in a merger, acquisition or asset sale, Your Personal Data may be transferred. I will provide notice before Your Personal Data is transferred and becomes subject to a different Privacy Policy.',
-        lawTitle: 'Law enforcement',
-        lawText: 'Under certain circumstances, I may be required to disclose Your Personal Data if required to do so by law or in response to valid requests by public authorities (e.g. a court or a government agency).',
-        otherTitle: 'Other legal requirements',
-        otherText: 'I may disclose Your Personal Data in the good faith belief that such action is necessary to:',
-        otherList: [
-          'Comply with a legal obligation',
-          'Protect and defend the rights or property of me',
-          'Prevent or investigate possible wrongdoing in connection with the Service',
-          'Protect the personal safety of Users of the Service or the public',
-          'Protect against legal liability'
-        ]
-      },
-      s8: { title: 'Security of Your Personal Data', text: 'The security of Your Personal Data is important to me, but remember that no method of transmission over the Internet, or method of electronic storage is 100% secure. While I strive to use commercially acceptable means to protect Your Personal Data, I cannot guarantee its absolute security.' },
-      s9: { title: "Children's Privacy", text1: 'My Service does not address anyone under the age of 13. I do not knowingly collect personally identifiable information from anyone under the age of 13. If You are a parent or guardian and You are aware that Your child has provided me with Personal Data, please contact me. If I become aware that I have collected Personal Data from anyone under the age of 13 without verification of parental consent, I will take steps to remove that information from my servers.', text2: 'If I need to rely on consent as a legal basis for processing Your information and Your country requires consent from a parent, I may require Your parent\'s consent before I collect and use that information.' },
-      s10: { title: 'Links to Other Websites', text1: 'My Service may contain links to other websites that are not operated by me. If You click on a third party link, You will be directed to that third party\'s site. I strongly advise You to review the Privacy Policy of every site You visit.', text2: 'I have no control over and assume no responsibility for the content, privacy policies or practices of any third party sites or services.' },
-      s11: { title: 'Changes to this Privacy Policy', text1: 'I may update my Privacy Policy from time to time. I will notify You of any changes by posting the new Privacy Policy on this page.', text2: 'I will let You know via email and/or a prominent notice on my Service, prior to the change becoming effective and update the "Last updated" date at the top of this Privacy Policy.', text3: 'You are advised to review this Privacy Policy periodically for any changes. Changes to this Privacy Policy are effective when they are posted on this page.' },
-      s12: { title: 'Contact Me', text: 'If you have any questions about this Privacy Policy, You can contact me:', emailLabel: 'By email:', siteLabel: 'By visiting this page on my website:' }
+      lastUpdated: 'Last updated: 31 December 2026',
+      sections: [
+        { n: '01', title: 'Controller', paras: [
+          'The controller responsible for data processing on this website within the meaning of the General Data Protection Regulation (GDPR) is:',
+          'Enver Shala, Gartenstr. 86, 70734 Fellbach, Germany. Email: envershala1989@gmail.com',
+          'No data protection officer has been appointed, as there is no legal obligation to do so.'
+        ], items: [], paras2: [] },
+        { n: '02', title: 'Summary', paras: [
+          'This website is a personal portfolio. I process as little data as possible:'
+        ], items: [
+          'No cookies, no tracking, no analytics or statistics services, no advertising.',
+          'No embedded third-party content: fonts, scripts and images are all hosted on my own web space. Visiting the site does not transfer any data to third parties such as Google, social networks or CDNs.',
+          'Personal data is only processed when you visit the site (server log files) or contact me via the contact form or by email.'
+        ], paras2: [] },
+        { n: '03', title: 'Hosting and server log files', paras: [
+          'This website is hosted by ALL-INKL.COM – Neue Medien Münnich, owner René Münnich, Hauptstraße 68, 02742 Friedersdorf, Germany. The servers are located in Germany.',
+          'When you visit the site, your browser transmits technically necessary information that the server automatically stores in log files:'
+        ], items: [
+          'IP address of the requesting device',
+          'date and time of access',
+          'requested page or file, HTTP status code and amount of data transferred',
+          'referrer URL (the previously visited page), if your browser sends it',
+          'browser type, browser version and operating system'
+        ], paras2: [
+          'This data is processed solely to deliver the website, to ensure its stable operation and to detect attacks or misuse. It is not combined with other data sources or analysed for marketing purposes.',
+          'The legal basis is Art. 6(1)(f) GDPR. My legitimate interest lies in providing the website securely and without errors. The log files are automatically deleted or anonymised by the host after a short period.',
+          'A data processing agreement pursuant to Art. 28 GDPR is in place with the host.'
+        ] },
+        { n: '04', title: 'SSL/TLS encryption', paras: [
+          'For security reasons, this site uses SSL/TLS encryption. You can recognise an encrypted connection by “https://” and the lock icon in the address bar. This prevents third parties from reading data you send to me.'
+        ], items: [], paras2: [] },
+        { n: '05', title: 'Contact form and email', paras: [
+          'If you contact me via the contact form or by email, I process the data you provide in order to handle and answer your request:'
+        ], items: [
+          'name, email address and your message (required fields in the form)',
+          'To prevent misuse (spam), the number of requests per device is limited for 10 minutes. For this purpose, the server briefly stores an irreversible hash of your IP address together with a counter. The IP address itself is not stored.'
+        ], paras2: [
+          'The form data is delivered as an email via my host’s mail server to my mailbox at Google (Gmail). The provider is Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Ireland. Data may be transferred to Google LLC in the USA. Google LLC is certified under the EU-US Data Privacy Framework, for which an adequacy decision of the European Commission exists (Art. 45 GDPR).',
+          'The legal basis is Art. 6(1)(b) GDPR if your request relates to a contract or pre-contractual measures, e.g. a project or job offer. In all other cases it is Art. 6(1)(f) GDPR; my legitimate interest lies in answering requests addressed to me. Rate limiting is also based on Art. 6(1)(f) GDPR.',
+          'I keep your details until the purpose no longer applies, usually once your request has been fully dealt with. Statutory retention obligations remain unaffected. Providing the data is voluntary, but without it I cannot answer your request.'
+        ] },
+        { n: '06', title: 'Browser storage (local storage)', paras: [
+          'The website only stores in your browser’s local storage whether you have switched the animations on or off (entry “motion”). This is not personal data, it never leaves your device and is not transmitted to me.',
+          'This storage is strictly necessary to keep the setting you explicitly chose (Section 25(2) no. 2 TDDDG). You can delete the entry at any time in your browser settings.'
+        ], items: [], paras2: [] },
+        { n: '07', title: 'Links to other websites', paras: [
+          'The website contains links to external sites, e.g. GitHub, LinkedIn and projects I have built. These are plain links: data is only transferred when you click one. The respective provider is responsible for data processing on the linked sites.'
+        ], items: [], paras2: [] },
+        { n: '08', title: 'Your rights', paras: [
+          'You have the following rights regarding your personal data:'
+        ], items: [
+          'access (Art. 15 GDPR)',
+          'rectification (Art. 16 GDPR)',
+          'erasure (Art. 17 GDPR)',
+          'restriction of processing (Art. 18 GDPR)',
+          'data portability (Art. 20 GDPR)',
+          'withdrawal of consent with effect for the future (Art. 7(3) GDPR)'
+        ], paras2: [
+          'Right to object (Art. 21 GDPR): Where I process your data on the basis of Art. 6(1)(f) GDPR, you may object at any time on grounds relating to your particular situation. I will then no longer process the data unless there are compelling legitimate grounds or the processing serves the establishment, exercise or defence of legal claims.',
+          'An informal email to envershala1989@gmail.com is sufficient for any request.'
+        ] },
+        { n: '09', title: 'Right to lodge a complaint', paras: [
+          'You have the right to lodge a complaint with a data protection supervisory authority (Art. 77 GDPR). The authority responsible for me is:',
+          'Der Landesbeauftragte für den Datenschutz und die Informationsfreiheit Baden-Württemberg, Heilbronner Straße 35, 70191 Stuttgart, Germany, www.baden-wuerttemberg.datenschutz.de'
+        ], items: [], paras2: [] },
+        { n: '10', title: 'Automated decisions and changes', paras: [
+          'No automated decision-making, including profiling (Art. 22 GDPR), takes place.',
+          'I update this privacy policy when the website or the legal situation changes. The version published here applies.'
+        ], items: [], paras2: [] }
+      ]
     }
   };
 
@@ -479,13 +265,7 @@ class Component extends DCLogic {
       langLabel: this.state.lang === 'de' ? 'EN ↔' : 'DE ↔',
       toggleLang: this.toggleLang,
       cursorRingRef: this.cursorRingRef,
-      defs: t.s1.defs,
-      personalList: t.s2.personalList,
-      cookieTypes: t.s2.cookieTypes,
-      cookieTable: t.s2.cookieTable,
-      purposes: t.s3.purposes,
-      sharing: t.s3.sharing,
-      otherList: t.s7.otherList
+      sections: t.sections
     };
   }
 
